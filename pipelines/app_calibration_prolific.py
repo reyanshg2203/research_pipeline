@@ -32,8 +32,8 @@ SCOPE = "cal_prolific"
 # Set these two per Prolific study before you publish.
 # Prolific gives you a completion code (and a matching completion URL) in the
 # study's "How to record completion" step. Paste that code here.
-COMPLETION_CODE = "CQRL8Z37"
-COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=CQRL8Z37"
+COMPLETION_CODE = "C14Y90HB"
+COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=C14Y90HB"
 
 # ------------------------------------------------------------------ INTRO
 INTRO_MD = """
