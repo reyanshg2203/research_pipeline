@@ -1,0 +1,25 @@
+{
+  "_README": "Practice problems for app_calibration_prolific.py (shown before the 10 scored problems). Researcher-authored: replace the placeholder item below. Items are shown in file order. Scores use the same 0-4 scale as the scored rubric. The rubric ANCHOR TEXT is NOT stored here: the app looks it up from ANCHORS in app_calibration.py using reference_scores, so rubric wording lives in one place. 'feedback' is the short problem-specific rationale shown beside it. Any item with \"placeholder\": true is ignored in deployment (practice is skipped if no real items remain); set env PRACTICE_ALLOW_PLACEHOLDER=1 to see it in local dry runs.",
+  "_schema": {
+    "id": "string, unique, 'prac_01', 'prac_02', ... (must not collide with scored item_ids)",
+    "problem_text": "string; rendered like scored problem text",
+    "figure": "optional string; image path relative to pipelines/survey_data/ (omit or null if none)",
+    "reference_scores": "{GA: int 0-4, LA: int 0-4, LC: int 0-4}  GA=Geometric Accuracy, LA=Lesson Alignment, LC=Linguistic Clarity",
+    "feedback": "{GA: str, LA: str, LC: str}  1-2 sentences each, citing the rubric anchor the reference score maps to",
+    "placeholder": "optional bool; true = dummy item, ignored in deployment"
+  },
+  "items": [
+    {
+      "id": "prac_01",
+      "placeholder": true,
+      "problem_text": "PLACEHOLDER - replace with a real practice problem.",
+      "figure": null,
+      "reference_scores": {"GA": 4, "LA": 3, "LC": 2},
+      "feedback": {
+        "GA": "PLACEHOLDER rationale for Geometric Accuracy (cite the anchor for the reference score).",
+        "LA": "PLACEHOLDER rationale for Lesson Alignment.",
+        "LC": "PLACEHOLDER rationale for Linguistic Clarity."
+      }
+    }
+  ]
+}
