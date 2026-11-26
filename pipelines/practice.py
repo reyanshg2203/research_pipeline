@@ -159,7 +159,11 @@ def _figure_path(item: dict) -> Path | None:
 # ------------------------------------------------------------------ UI
 def start(scope: str, pid: str, items: list[dict]) -> int:
     """Initialise session state from cal_practice; returns first unfinished index."""
-    counts = load_practice_log(scope, pid)
+    try:
+        counts = load_practice_log(scope, pid)
+    except Exception:  # e.g. cal_practice tab missing: start from item 1, don't crash
+        log.exception("cal_practice read failed (pid=%s); starting practice at item 1", pid)
+        counts = {}
     st.session_state["practice_log"] = counts
     st.session_state["practice_idx"] = first_unfinished(items, counts)
     st.session_state["practice_stage"] = "rate"

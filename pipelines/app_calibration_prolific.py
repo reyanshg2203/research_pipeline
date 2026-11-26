@@ -24,9 +24,16 @@ from __future__ import annotations
 import streamlit as st
 
 import storage
+import practice
 from app_calibration import RUBRIC, ANCHORS, CSS, load_problems, sidebar, DIRECTIONS_MD
 
 SCOPE = "cal_prolific"
+
+# Practice phase (with feedback) shown after the intro and before the scored
+# problems. Content: survey_data/practice_set.json. Logs ONLY to the cal_practice
+# tab; never touches cal_responses / cal_drafts / progress / has_submitted.
+# Lives in this app only; the internal teacher app (app_calibration.py) is unaffected.
+PRACTICE_ENABLED = True
 
 # ------------------------------------------------------------------ CONFIG
 # Set these two per Prolific study before you publish.
@@ -142,10 +149,29 @@ def main() -> None:
                 st.session_state.step = "done"
                 st.rerun()
             d = storage.load_draft(SCOPE, pid)
+            next_step = "survey"
+            # Practice runs only for raters who have not started the scored phase
+            # (a saved draft with ratings means they are already past it).
+            if PRACTICE_ENABLED and not (d or {}).get("ratings"):
+                items = practice.load_practice_items()
+                if items:
+                    for k in ("practice_idx", "practice_stage", "practice_scores",
+                              "practice_log"):
+                        st.session_state.pop(k, None)
+                    if practice.start(SCOPE, pid, items) < len(items):
+                        next_step = "practice"
             st.session_state.update(
                 ratings=(d or {}).get("ratings", {}),
                 idx=int((d or {}).get("index", 0)),
-                step="survey")
+                step=next_step)
+            st.rerun()
+        return
+
+    # ---------- practice (optional; see PRACTICE_ENABLED) ----------
+    if st.session_state.step == "practice":
+        if practice.run_practice(SCOPE, st.session_state["pid"], context,
+                                 practice.load_practice_items()):
+            st.session_state.step = "survey"
             st.rerun()
         return
 
