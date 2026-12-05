@@ -1,0 +1,88 @@
+{
+  "_README": "Practice problems for app_calibration_prolific.py (shown before the 10 scored problems). Researcher-authored: replace the placeholder item below. Items are shown in file order. Scores use the same 0-4 scale as the scored rubric. The rubric ANCHOR TEXT is NOT stored here: the app looks it up from ANCHORS in app_calibration.py using reference_scores, so rubric wording lives in one place. 'feedback' is the short problem-specific rationale shown beside it. Any item with \"placeholder\": true is ignored in deployment (practice is skipped if no real items remain); set env PRACTICE_ALLOW_PLACEHOLDER=1 to see it in local dry runs.",
+  "_schema": {
+    "id": "string, unique, 'prac_01', 'prac_02', ... (must not collide with scored item_ids)",
+    "problem_text": "string; rendered like scored problem text",
+    "figure": "optional string; image path relative to pipelines/survey_data/ (omit or null if none)",
+    "reference_scores": "{GA: int 0-4, LA: int 0-4, LC: int 0-4}  GA=Geometric Accuracy, LA=Lesson Alignment, LC=Linguistic Clarity",
+    "feedback": "{GA: str, LA: str, LC: str}  1-2 sentences each, citing the rubric anchor the reference score maps to",
+    "placeholder": "optional bool; true = dummy item, ignored in deployment"
+  },
+  "items": [
+    {
+      "id": "prac_01",
+      "problem_text": "A school is painting a mural from a triangular sketch with sides 10 ft, 24 ft, and 26 ft. The wall version is similar to the sketch, and its shortest side is 15 ft. What is the perimeter of the wall triangle?",
+      "figure": null,
+      "reference_scores": {
+        "GA": 4,
+        "LA": 4,
+        "LC": 4
+      },
+      "feedback": {
+        "GA": "All relationships are consistent: the sides 10, 24, 26 form a valid triangle, and the 15 ft side gives a scale factor of 1.5.",
+        "LA": "The student must find the scale factor and then apply it to the perimeter. Those are two distinct steps using a lesson concept, which meets the top anchor.",
+        "LC": "The wording is concise and set in a concrete, plausible situation. An ordinary setting such as a mural is enough for a 4."
+      }
+    },
+    {
+      "id": "prac_02",
+      "problem_text": "Triangle ABC is similar to triangle DEF. AB = 8, BC = 12, AC = 10, DE = 12, and EF = 15. Find DF.",
+      "figure": null,
+      "reference_scores": {
+        "GA": 2,
+        "LA": 3,
+        "LC": 3
+      },
+      "feedback": {
+        "GA": "The ratios disagree: AB:DE is 2:3 but BC:EF is 4:5, so these triangles cannot be similar. One stated relationship is wrong.",
+        "LA": "It targets the lesson skill at a suitable difficulty, but one given detail contradicts the similarity claim, so it is almost aligned with one part wrong.",
+        "LC": "The wording is clear but has only labeled shapes and no real-world context. The contradiction is a Geometric Accuracy issue, not a wording issue."
+      }
+    },
+    {
+      "id": "prac_03",
+      "problem_text": "A wheelchair ramp has a horizontal run of 20 ft and rises 1.5 ft. Use the tangent ratio to find the angle of the ramp, to the nearest tenth of a degree.",
+      "figure": null,
+      "reference_scores": {
+        "GA": 4,
+        "LA": 1,
+        "LC": 4
+      },
+      "feedback": {
+        "GA": "The math is correct: tan^-1(1.5/20) is about 4.3 degrees.",
+        "LA": "Solving this needs trigonometric ratios, which are beyond the scope of this unit. Correct math does not raise Lesson Alignment.",
+        "LC": "The wording is concise and set in a concrete situation."
+      }
+    },
+    {
+      "id": "prac_04",
+      "problem_text": "In triangle ABC, point D is on AB and point E is on AC, with DE parallel to BC. AD = 4, DB = 6, and AE = 6. Find EC.",
+      "figure": null,
+      "reference_scores": {
+        "GA": 4,
+        "LA": 2,
+        "LC": 3
+      },
+      "feedback": {
+        "GA": "The figure is fully described and consistent, and the answer is EC = 9.",
+        "LA": "The side-splitter theorem is a related skill that is not on the lesson's concept list (scale factor, corresponding sides, AA/SSS/SAS), so it targets a related but imprecise skill.",
+        "LC": "The wording is clear but has only labeled shapes and no real-world context."
+      }
+    },
+    {
+      "id": "prac_05",
+      "problem_text": "A rectangular banner is scaled up so that it is twice as large. The original banner is 3 ft wide. How wide is the new banner?",
+      "figure": null,
+      "reference_scores": {
+        "GA": 3,
+        "LA": 2,
+        "LC": 1
+      },
+      "feedback": {
+        "GA": "\"Twice as large\" could mean twice the width or twice the area. The answer is 6 ft if it means width, so this is a slight caveat that affects determinability.",
+        "LA": "It is a one-step scale factor problem, so it is easier than the lesson intends.",
+        "LC": "The phrase \"twice as large\" is ambiguous, and a solver has to guess what it means. It can be worked out with effort, which matches the ambiguous-phrasing anchor."
+      }
+    }
+  ]
+}
