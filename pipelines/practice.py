@@ -41,6 +41,7 @@ HEADER = ["rater_id", "item_id", *[f for f, _, _, _ in RUBRIC], "submitted_at", 
 DIM_FIELDS = [f for f, _, _, _ in RUBRIC]
 # short keys used in practice_set.json  ->  rubric field names (order = RUBRIC order)
 SHORT = {"GA": "geometric_accuracy", "LA": "lesson_alignment", "LC": "linguistic_clarity"}
+FINAL_BUTTON_LABEL = "Start the scored problems →"  # app sets "Finish →" when practice-only
 FLAG_GAP = 2  # mark a dimension when |rater - reference| >= this
 
 
@@ -91,21 +92,36 @@ def _key(x: str) -> str:
     return x.strip().lower()
 
 
-def load_practice_log(scope: str, pid: str) -> dict[str, int]:
-    """item_id -> number of logged attempts for this rater (read from cal_practice)."""
-    counts: dict[str, int] = {}
+def _pid_rows(scope: str, pid: str) -> list[list[str]]:
+    """All cal_practice rows for this rater, oldest first."""
     if storage._backend() == "sheets":
         rows = storage._retry(storage._ws(PRACTICE_TAB).get_all_values)[1:]
     else:
         p = storage.LOCAL_DIR[scope] / "practice.csv"
         if not p.is_file():
-            return counts
+            return []
         with p.open(newline="", encoding="utf-8") as f:
             rows = list(csv.reader(f))[1:]
-    for r in rows:
-        if len(r) > 1 and r[0] and _key(r[0]) == _key(pid):
-            counts[r[1]] = counts.get(r[1], 0) + 1
+    return [r for r in rows if len(r) > 1 and r[0] and _key(r[0]) == _key(pid)]
+
+
+def load_practice_log(scope: str, pid: str) -> dict[str, int]:
+    """item_id -> number of logged attempts for this rater (read from cal_practice)."""
+    counts: dict[str, int] = {}
+    for r in _pid_rows(scope, pid):
+        counts[r[1]] = counts.get(r[1], 0) + 1
     return counts
+
+
+def load_logged_scores(scope: str, pid: str, item_id: str) -> dict | None:
+    """The rater's first logged scores for one item (field -> int), or None."""
+    for r in _pid_rows(scope, pid):
+        if r[1] == item_id and len(r) >= 2 + len(DIM_FIELDS):
+            try:
+                return {f: int(v) for f, v in zip(DIM_FIELDS, r[2:2 + len(DIM_FIELDS)])}
+            except ValueError:
+                return None
+    return None
 
 
 def log_attempt(scope: str, pid: str, item_id: str, scores: dict, attempt: int) -> None:
@@ -165,10 +181,24 @@ def start(scope: str, pid: str, items: list[dict]) -> int:
         log.exception("cal_practice read failed (pid=%s); starting practice at item 1", pid)
         counts = {}
     st.session_state["practice_log"] = counts
-    st.session_state["practice_idx"] = first_unfinished(items, counts)
+    first = first_unfinished(items, counts)
+    st.session_state["practice_idx"] = first
     st.session_state["practice_stage"] = "rate"
     st.session_state["practice_scores"] = {}
-    return st.session_state["practice_idx"]
+    # A refresh right after "Submit & see feedback" must not skip that item's
+    # feedback: if some items are logged and practice is unfinished, reopen the
+    # feedback screen of the last logged item (one extra click on "Next").
+    if 0 < first < len(items):
+        try:
+            prev = load_logged_scores(scope, pid, items[first - 1]["id"])
+        except Exception:
+            log.exception("cal_practice read failed (pid=%s)", pid)
+            prev = None
+        if prev:
+            st.session_state["practice_idx"] = first - 1
+            st.session_state["practice_stage"] = "feedback"
+            st.session_state["practice_scores"] = prev
+    return first
 
 
 def run_practice(scope: str, pid: str, context: str, items: list[dict]) -> bool:
@@ -242,7 +272,7 @@ def run_practice(scope: str, pid: str, context: str, items: list[dict]) -> bool:
     last = idx == total - 1
     _, _, right = st.columns([1, 2, 1])
     with right:
-        nxt = st.button("Start the scored problems →" if last else "Next →",
+        nxt = st.button(FINAL_BUTTON_LABEL if last else "Next →",
                         type="primary", use_container_width=True)
     if nxt:
         st.session_state["practice_idx"] = idx + 1

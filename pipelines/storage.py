@@ -34,6 +34,11 @@ TABS = {
     # Prolific raters write into the SAME cal_ tabs as the internal calibration.
     "cal_prolific": {"drafts": "cal_drafts", "responses": "cal_responses",
                      "progress": "progress"},
+    # Round 2 (feedback calibration): separate tabs so round-1 data is untouched and
+    # round-1 raters are not blocked by has_submitted. Create both tabs by hand with
+    # the same header rows as cal_drafts / cal_responses.
+    "cal_prolific_r2": {"drafts": "cal_r2_drafts", "responses": "cal_r2_responses",
+                        "progress": "progress"},
     "main": {"drafts": "drafts", "responses": "responses", "progress": "progress"},
 }
 
@@ -44,6 +49,7 @@ CONSENT_TAB = "consent_log"
 LOCAL_DIR = {
     "cal": ROOT / "pipelines" / "calibration_responses",
     "cal_prolific": ROOT / "pipelines" / "calibration_prolific_responses",
+    "cal_prolific_r2": ROOT / "pipelines" / "calibration_prolific_r2_responses",
     "main": ROOT / "pipelines" / "survey_responses",
 }
 

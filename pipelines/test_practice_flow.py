@@ -21,7 +21,7 @@ from app_calibration import RUBRIC, ANCHORS  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 APP = str(Path(__file__).resolve().parent / "app_calibration_prolific.py")
-SCOPE = "cal_prolific"
+SCOPE = "cal_prolific_r2"
 F = [f for f, _, _, _ in RUBRIC]  # geometric_accuracy, lesson_alignment, linguistic_clarity
 
 
@@ -39,7 +39,7 @@ def env(tmp_path, monkeypatch):
     ps.write_text(json.dumps({"items": [_item(1), _item(2), _item(3)]}))
     monkeypatch.setattr(practice, "PRACTICE_PATH", ps)
     monkeypatch.setattr(storage, "LOCAL_DIR",
-                        {k: tmp_path / k for k in ("cal", "cal_prolific", "main")})
+                        {k: tmp_path / k for k in ("cal", "cal_prolific", "cal_prolific_r2", "main")})
     monkeypatch.setenv("SURVEY_STORAGE", "local")
     return tmp_path
 
@@ -56,13 +56,13 @@ def test_validation_rejects_bad_items():
         practice._validate([missing])
 
 
-def test_shipped_set_is_valid_and_placeholder_is_hidden(monkeypatch):
+def test_shipped_set_is_valid_with_five_real_items(monkeypatch):
     monkeypatch.setattr(practice, "PRACTICE_PATH", Path(practice.__file__).parent
                         / "survey_data" / "practice_set.json")
     monkeypatch.delenv("PRACTICE_ALLOW_PLACEHOLDER", raising=False)
-    assert practice.load_practice_items() == []             # placeholder ignored in deployment
-    monkeypatch.setenv("PRACTICE_ALLOW_PLACEHOLDER", "1")
-    assert len(practice.load_practice_items()) == 1
+    items = practice.load_practice_items()
+    assert [i["id"] for i in items] == [f"prac_0{n}" for n in range(1, 6)]
+    assert not any(i.get("placeholder") for i in items)
 
 
 def test_compare_flags_gap_of_two_or_more_and_uses_shared_anchors():
@@ -146,7 +146,8 @@ def _score(at, n, vals):
     _btn(at, "Submit & see feedback").click().run()
 
 
-def test_full_walkthrough_local(env):
+def test_full_walkthrough_local(env, monkeypatch):
+    monkeypatch.setenv("PRACTICE_ONLY", "0")
     at = _boot()
     assert not at.exception
     assert any("Practice problem 1 of 3" in m.value for m in at.markdown)
@@ -172,11 +173,14 @@ def test_refresh_resumes_at_first_unfinished(env):
     _score(at, 1, (4, 3, 2)); _btn(at, "Next").click().run()
     _score(at, 2, (1, 1, 1))                                     # submitted, then "refresh" on feedback
     at2 = _boot("t02")                                           # brand-new session
-    assert any("Practice problem 3 of 3" in m.value for m in at2.markdown)
+    # feedback for the item just submitted is shown again; it is never skipped
+    assert any("Practice problem 2 of 3" in m.value for m in at2.markdown)
+    assert any("Your scores vs. reference scores" in m.value for m in at2.markdown)
     assert practice.load_practice_log(SCOPE, "t02") == {"prac_01": 1, "prac_02": 1}
 
 
-def test_all_practice_done_skips_to_scored_and_draft_skips_practice(env):
+def test_all_practice_done_skips_to_scored_and_draft_skips_practice(env, monkeypatch):
+    monkeypatch.setenv("PRACTICE_ONLY", "0")
     for n in (1, 2, 3):
         practice.log_attempt(SCOPE, "t03", f"prac_{n:02d}", dict(zip(F, (4, 3, 2))), 1)
     at = _boot("t03")
@@ -204,7 +208,8 @@ def test_practice_enabled_false_skips_practice(env):
     assert not (env / SCOPE / "practice.csv").exists()
 
 
-def test_ui_flow_against_fake_sheets_never_writes_other_tabs(fake_sheets):
+def test_ui_flow_against_fake_sheets_never_writes_other_tabs(fake_sheets, monkeypatch):
+    monkeypatch.setenv("PRACTICE_ONLY", "0")
     writes, tabs = fake_sheets
     at = _boot("t06")
     for n in (1, 2, 3):
@@ -223,3 +228,31 @@ def test_practice_log_failure_does_not_block_rater(env, monkeypatch):
     _score(at, 1, (4, 3, 2))
     assert not at.exception
     assert any("Your scores vs. reference scores" in m.value for m in at.markdown)
+
+
+def test_practice_only_goes_to_completion(env):
+    at = _boot()
+    for n in range(1, 4):
+        _score(at, n, (4, 4, 4))
+        _btn(at, "Next" if n < 3 else "Finish").click().run()
+    assert not at.exception
+    assert any("Return to Prolific" in m.value or "submitted" in m.value.lower() for m in at.markdown)
+
+
+def test_score_logged_before_feedback_and_refresh_reopens_feedback(env):
+    at = _boot("t07")
+    # score is written when "Submit & see feedback" is clicked, before Next exists
+    for f, v in zip(F, (4, 3, 2)):
+        at.radio(key=f"practice__prac_01__{f}").set_value(v)
+    at.run()
+    assert not any(b.label.startswith(("Next", "Finish")) for b in at.button)   # no skipping ahead
+    _btn(at, "Submit & see feedback").click().run()
+    assert practice.load_logged_scores(SCOPE, "t07", "prac_01") == dict(zip(F, (4, 3, 2)))
+    assert any("Your scores vs. reference scores" in m.value for m in at.markdown)
+    # rater refreshes (new session) before pressing Next: feedback for prac_01 is shown again
+    at2 = _boot("t07")
+    assert any("Practice problem 1 of 3" in m.value for m in at2.markdown)
+    assert any("Your scores vs. reference scores" in m.value for m in at2.markdown)
+    _btn(at2, "Next").click().run()
+    assert any("Practice problem 2 of 3" in m.value for m in at2.markdown)
+    assert len(practice._pid_rows(SCOPE, "t07")) == 1               # no duplicate row

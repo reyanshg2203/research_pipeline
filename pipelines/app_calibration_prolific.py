@@ -21,26 +21,34 @@ Run locally:   streamlit run pipelines/app_calibration_prolific.py
 """
 from __future__ import annotations
 
+import os
+
 import streamlit as st
 
 import storage
 import practice
 from app_calibration import RUBRIC, ANCHORS, CSS, load_problems, sidebar, DIRECTIONS_MD
 
-SCOPE = "cal_prolific"
+SCOPE = "cal_prolific_r2"  # round 2: feedback calibration (round 1 was "cal_prolific")
 
 # Practice phase (with feedback) shown after the intro and before the scored
 # problems. Content: survey_data/practice_set.json. Logs ONLY to the cal_practice
 # tab; never touches cal_responses / cal_drafts / progress / has_submitted.
 # Lives in this app only; the internal teacher app (app_calibration.py) is unaffected.
 PRACTICE_ENABLED = True
+# Round 2: practice-only. After the practice items the rater goes straight to the
+# completion screen; the 10 scored calibration problems are skipped. Set False to
+# run practice followed by the 10 scored problems.
+PRACTICE_ONLY = os.environ.get("PRACTICE_ONLY", "1") != "0"  # env PRACTICE_ONLY=0 -> practice then 10 scored
+
+practice.FINAL_BUTTON_LABEL = "Finish →" if PRACTICE_ONLY else "Start the scored problems →"
 
 # ------------------------------------------------------------------ CONFIG
 # Set these two per Prolific study before you publish.
 # Prolific gives you a completion code (and a matching completion URL) in the
 # study's "How to record completion" step. Paste that code here.
-COMPLETION_CODE = "C14Y90HB"
-COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=C14Y90HB"
+COMPLETION_CODE = "C17UX9CU"
+COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=C17UX9CU"
 
 # ------------------------------------------------------------------ INTRO
 INTRO_MD = """
@@ -160,6 +168,8 @@ def main() -> None:
                         st.session_state.pop(k, None)
                     if practice.start(SCOPE, pid, items) < len(items):
                         next_step = "practice"
+                    elif PRACTICE_ONLY:
+                        next_step = "done"
             st.session_state.update(
                 ratings=(d or {}).get("ratings", {}),
                 idx=int((d or {}).get("index", 0)),
@@ -171,7 +181,7 @@ def main() -> None:
     if st.session_state.step == "practice":
         if practice.run_practice(SCOPE, st.session_state["pid"], context,
                                  practice.load_practice_items()):
-            st.session_state.step = "survey"
+            st.session_state.step = "done" if PRACTICE_ONLY else "survey"
             st.rerun()
         return
 
