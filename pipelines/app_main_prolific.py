@@ -33,7 +33,30 @@ from pathlib import Path
 import streamlit as st
 
 import storage
-from app_calibration import RUBRIC, ANCHORS, CSS, sidebar, DIRECTIONS_MD
+from app_calibration import RUBRIC, ANCHORS, CSS, sidebar
+
+# The main study's own directions. app_calibration.DIRECTIONS_MD sends raters to
+# a fixed list of concepts in the sidebar; here Lesson Alignment is judged
+# against the specific IM lesson shown on each problem, so that bullet is wrong.
+# Overridden rather than edited in place: the calibration app still uses the
+# shared copy, and the two studies must not silently change each other.
+DIRECTIONS_MD = """
+**How to complete this task**
+
+- Once you begin, open the **sidebar on the left**. It holds the full rubric and
+  the 0–4 score definitions for all three dimensions. Keep it open and refer back
+  to it for every problem.
+- Score each problem on all three dimensions: **Geometric Accuracy**, **Lesson
+  Alignment**, and **Linguistic Clarity**.
+- **Lesson Alignment is judged against one specific lesson, named under each
+  problem.** Every problem was written for a particular Illustrative Mathematics
+  lesson. Under the problem you will find that lesson's title, its goal, its
+  objectives, and a button that opens it. Open the lesson, read what it is
+  trying to teach, and rate how well the problem targets *that* — not geometry
+  in general, and not what you would have written.
+- Different problems target different lessons, so check the lesson each time
+  rather than assuming it carried over from the previous problem.
+"""
 
 SCOPE = "main_prolific"
 SURVEY_DATA = Path(__file__).resolve().parent / "survey_data"
@@ -219,19 +242,25 @@ def intro_screen(set_no: int, total: int) -> str | None:
     st.title("Geometry Problem Rating")
     st.markdown(
         f"You will rate **{total} geometry practice problems** on three criteria, "
-        f"using the written 0\u20134 scoring guide in the sidebar. Some problems are "
-        f"well written and some have flaws; score each one exactly as it is written."
+        f"using the written 0\u20134 scoring guide in the sidebar. Each problem names "
+        f"the specific lesson it was written for, which you can open in a new tab. "
+        f"Some problems are well written and some have flaws; score each one "
+        f"exactly as it is written."
     )
     st.markdown(DIRECTIONS_MD)
     st.markdown(f"""
 **Before you begin**
 
 - **Complete all {total} problems in one sitting.** This takes {MINUTES_PER_SET},
-  so please set aside that time before you start.
+  which includes opening the linked lesson for each problem. Please set aside
+  that time before you start.
 - **Score objectively.** Judge each problem strictly against the written 0\u20134
   definitions in the sidebar, based on what the problem actually says, not on how
   you would have written it or on personal taste. Use the full 0\u20134 scale where
   the definitions call for it.
+- **Open the lesson before rating Lesson Alignment.** That score is about how
+  well the problem fits the lesson linked under it. The lesson changes from
+  problem to problem, so check it each time.
 - **Payment.** You will receive **{PAY_PER_SET}** through Prolific for this task.
   When you submit your last rating you will be shown a completion code.
 """)
@@ -312,7 +341,10 @@ def main() -> None:
     item = problems[idx]
 
     answered = sum(1 for v in ratings.values() if len(v) == len(RUBRIC))
-    sidebar(context, answered, total)
+    # context is passed empty on purpose: the sidebar renders it under a
+    # "Lesson alignment concepts" heading, and in the main study the lesson is
+    # per-problem, shown in lesson_panel() rather than once for the whole set.
+    sidebar("", answered, total)
 
     st.markdown(CSS + EXTRA_CSS, unsafe_allow_html=True)
     st.progress(idx / total)
