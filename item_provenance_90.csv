@@ -1,0 +1,91 @@
+item_no,item_id,condition,pipeline,seed,set,source_dir,source_file,prose_layer,iterations_used,final_passed,judge_score_c2,calibration_accepted,calibration_reason,known_artifact,in_study
+1,main_001,C1,1 - no QC (baseline),lesson_01_001,4,outputs_pipeline1_v1_frozen,schema_lesson_01_001.json,no - by design (baseline),,,,,,P_center leaked,yes
+2,main_002,C1,1 - no QC (baseline),lesson_01_002,6,outputs_pipeline1_v1_frozen,schema_lesson_01_002.json,no - by design (baseline),,,,,,,yes
+3,main_003,C1,1 - no QC (baseline),lesson_01_003,4,outputs_pipeline1_v1_frozen,schema_lesson_01_003.json,no - by design (baseline),,,,,,,yes
+4,main_004,C1,1 - no QC (baseline),lesson_03_001,3,outputs_pipeline1_v1_frozen,schema_lesson_03_001.json,no - by design (baseline),,,,,,,yes
+5,main_005,C1,1 - no QC (baseline),lesson_03_002,3,outputs_pipeline1_v1_frozen,schema_lesson_03_002.json,no - by design (baseline),,,,,,,yes
+6,main_006,C1,1 - no QC (baseline),lesson_03_003,6,outputs_pipeline1_v1_frozen,schema_lesson_03_003.json,no - by design (baseline),,,,,,,yes
+7,main_007,C1,1 - no QC (baseline),lesson_05_001,1,outputs_pipeline1_v1_frozen,schema_lesson_05_001.json,no - by design (baseline),,,,,,,yes
+8,main_008,C1,1 - no QC (baseline),lesson_05_002,5,outputs_pipeline1_v1_frozen,schema_lesson_05_002.json,no - by design (baseline),,,,,,,yes
+9,main_009,C1,1 - no QC (baseline),lesson_05_003,6,outputs_pipeline1_v1_frozen,schema_lesson_05_003.json,no - by design (baseline),,,,,,,yes
+10,main_010,C1,1 - no QC (baseline),lesson_06_001,3,outputs_pipeline1_v1_frozen,schema_lesson_06_001.json,no - by design (baseline),,,,,,,yes
+11,main_011,C1,1 - no QC (baseline),lesson_06_002,3,outputs_pipeline1_v1_frozen,schema_lesson_06_002.json,no - by design (baseline),,,,,,,yes
+12,main_012,C1,1 - no QC (baseline),lesson_06_003,4,outputs_pipeline1_v1_frozen,schema_lesson_06_003.json,no - by design (baseline),,,,,,,yes
+13,main_013,C1,1 - no QC (baseline),lesson_08_001,1,outputs_pipeline1_v1_frozen,schema_lesson_08_001.json,no - by design (baseline),,,,,,,yes
+14,main_014,C1,1 - no QC (baseline),lesson_08_002,1,outputs_pipeline1_v1_frozen,schema_lesson_08_002.json,no - by design (baseline),,,,,,,yes
+15,main_015,C1,1 - no QC (baseline),lesson_08_003,2,outputs_pipeline1_v1_frozen,schema_lesson_08_003.json,no - by design (baseline),,,,,,,yes
+16,main_016,C1,1 - no QC (baseline),lesson_09_001,5,outputs_pipeline1_v1_frozen,schema_lesson_09_001.json,no - by design (baseline),,,,,,,yes
+17,main_017,C1,1 - no QC (baseline),lesson_09_002,5,outputs_pipeline1_v1_frozen,schema_lesson_09_002.json,no - by design (baseline),,,,,,,yes
+18,main_018,C1,1 - no QC (baseline),lesson_09_003,1,outputs_pipeline1_v1_frozen,schema_lesson_09_003.json,no - by design (baseline),,,,,,,yes
+19,main_019,C1,1 - no QC (baseline),lesson_10_001,4,outputs_pipeline1_v1_frozen,schema_lesson_10_001.json,no - by design (baseline),,,,,,,yes
+20,main_020,C1,1 - no QC (baseline),lesson_10_002,2,outputs_pipeline1_v1_frozen,schema_lesson_10_002.json,no - by design (baseline),,,,,,,yes
+21,main_021,C1,1 - no QC (baseline),lesson_10_003,2,outputs_pipeline1_v1_frozen,schema_lesson_10_003.json,no - by design (baseline),,,,,,,yes
+22,main_022,C1,1 - no QC (baseline),lesson_14_001,5,outputs_pipeline1_v1_frozen,schema_lesson_14_001.json,no - by design (baseline),,,,,,,yes
+23,main_023,C1,1 - no QC (baseline),lesson_14_002,4,outputs_pipeline1_v1_frozen,schema_lesson_14_002.json,no - by design (baseline),,,,,,,yes
+24,main_024,C1,1 - no QC (baseline),lesson_14_003,1,outputs_pipeline1_v1_frozen,schema_lesson_14_003.json,no - by design (baseline),,,,,,,yes
+25,main_025,C1,1 - no QC (baseline),lesson_15_001,6,outputs_pipeline1_v1_frozen,schema_lesson_15_001.json,no - by design (baseline),,,,,,,yes
+26,main_026,C1,1 - no QC (baseline),lesson_15_002,5,outputs_pipeline1_v1_frozen,schema_lesson_15_002.json,no - by design (baseline),,,,,,,yes
+27,main_027,C1,1 - no QC (baseline),lesson_15_003,2,outputs_pipeline1_v1_frozen,schema_lesson_15_003.json,no - by design (baseline),,,,,,,yes
+28,main_028,C1,1 - no QC (baseline),lesson_16_001,6,outputs_pipeline1_v1_frozen,schema_lesson_16_001.json,no - by design (baseline),,,,,,,yes
+29,main_029,C1,1 - no QC (baseline),lesson_16_002,3,outputs_pipeline1_v1_frozen,schema_lesson_16_002.json,no - by design (baseline),,,,,,,yes
+30,main_030,C1,1 - no QC (baseline),lesson_16_003,2,outputs_pipeline1_v1_frozen,schema_lesson_16_003.json,no - by design (baseline),,,,,,,yes
+31,main_031,C2,2 - LLM-as-judge refinement,lesson_01_001,1,refined_30,schema_lesson_01_001_refined.txt,yes,3,true,3.7,,,,yes
+32,main_032,C2,2 - LLM-as-judge refinement,lesson_01_002,6,refined_30,schema_lesson_01_002_refined.txt,yes,2,true,4.0,,,,yes
+33,main_033,C2,2 - LLM-as-judge refinement,lesson_01_003,4,refined_30,schema_lesson_01_003_refined.txt,yes,3,true,3.5,,,,yes
+34,main_034,C2,2 - LLM-as-judge refinement,lesson_03_001,1,refined_30,schema_lesson_03_001_refined.txt,yes,3,true,4.0,,,,yes
+35,main_035,C2,2 - LLM-as-judge refinement,lesson_03_002,1,refined_30,schema_lesson_03_002_refined.txt,yes,3,true,4.0,,,,yes
+36,main_036,C2,2 - LLM-as-judge refinement,lesson_03_003,4,refined_30,schema_lesson_03_003_refined.txt,yes,3,false,0.8,,,,yes
+37,main_037,C2,2 - LLM-as-judge refinement,lesson_05_001,6,refined_30,schema_lesson_05_001_refined.txt,yes,3,true,4.0,,,,yes
+38,main_038,C2,2 - LLM-as-judge refinement,lesson_05_002,4,refined_30,schema_lesson_05_002_refined.txt,yes,2,true,4.0,,,,yes
+39,main_039,C2,2 - LLM-as-judge refinement,lesson_05_003,4,refined_30,schema_lesson_05_003_refined.txt,yes,3,true,3.5,,,,yes
+40,main_040,C2,2 - LLM-as-judge refinement,lesson_06_001,5,refined_30,schema_lesson_06_001_refined.txt,yes,3,true,4.0,,,,yes
+41,main_041,C2,2 - LLM-as-judge refinement,lesson_06_002,2,refined_30,schema_lesson_06_002_refined.txt,yes,2,true,4.0,,,,yes
+42,main_042,C2,2 - LLM-as-judge refinement,lesson_06_003,1,refined_30,schema_lesson_06_003_refined.txt,yes,3,true,4.0,,,,yes
+43,main_043,C2,2 - LLM-as-judge refinement,lesson_08_001,5,refined_30,schema_lesson_08_001_refined.txt,yes,2,true,4.0,,,markdown **Part A/B**,yes
+44,main_044,C2,2 - LLM-as-judge refinement,lesson_08_002,4,refined_30,schema_lesson_08_002_refined.txt,yes,3,true,3.5,,,,yes
+45,main_045,C2,2 - LLM-as-judge refinement,lesson_08_003,2,refined_30,schema_lesson_08_003_refined.txt,yes,2,true,4.0,,,,yes
+46,main_046,C2,2 - LLM-as-judge refinement,lesson_09_001,6,refined_30,schema_lesson_09_001_refined.txt,yes,3,true,3.5,,,,yes
+47,main_047,C2,2 - LLM-as-judge refinement,lesson_09_002,3,refined_30,schema_lesson_09_002_refined.txt,yes,3,true,4.0,,,,yes
+48,main_048,C2,2 - LLM-as-judge refinement,lesson_09_003,3,refined_30,schema_lesson_09_003_refined.txt,yes,3,false,1.2,,,,yes
+49,main_049,C2,2 - LLM-as-judge refinement,lesson_10_001,5,refined_30,schema_lesson_10_001_refined.txt,yes,3,false,1.2,,,,yes
+50,main_050,C2,2 - LLM-as-judge refinement,lesson_10_002,3,refined_30,schema_lesson_10_002_refined.txt,yes,3,true,4.0,,,,yes
+51,main_051,C2,2 - LLM-as-judge refinement,lesson_10_003,1,refined_30,schema_lesson_10_003_refined.txt,yes,3,false,2.7,,,,yes
+52,main_052,C2,2 - LLM-as-judge refinement,lesson_14_001,6,refined_30,schema_lesson_14_001_refined.txt,yes,3,true,4.0,,,,yes
+53,main_053,C2,2 - LLM-as-judge refinement,lesson_14_002,5,refined_30,schema_lesson_14_002_refined.txt,yes,3,true,4.0,,,,yes
+54,main_054,C2,2 - LLM-as-judge refinement,lesson_14_003,2,refined_30,schema_lesson_14_003_refined.txt,yes,2,true,4.0,,,,yes
+55,main_055,C2,2 - LLM-as-judge refinement,lesson_15_001,3,refined_30,schema_lesson_15_001_refined.txt,yes,3,true,3.7,,,,yes
+56,main_056,C2,2 - LLM-as-judge refinement,lesson_15_002,2,refined_30,schema_lesson_15_002_refined.txt,yes,2,true,4.0,,,,yes
+57,main_057,C2,2 - LLM-as-judge refinement,lesson_15_003,6,refined_30,schema_lesson_15_003_refined.txt,yes,3,true,3.0,,,,yes
+58,main_058,C2,2 - LLM-as-judge refinement,lesson_16_001,5,refined_30,schema_lesson_16_001_refined.txt,yes,3,true,3.7,,,,yes
+59,main_059,C2,2 - LLM-as-judge refinement,lesson_16_002,3,refined_30,schema_lesson_16_002_refined.txt,yes,3,true,3.7,,,,yes
+60,main_060,C2,2 - LLM-as-judge refinement,lesson_16_003,2,refined_30,schema_lesson_16_003_refined.txt,yes,3,true,3.7,,,,yes
+61,main_061,C3,3 - symbolic validate-and-repair,lesson_01_001,1,validated,schema_lesson_01_001_refined.txt,yes,1,true,,true,1 in-scope steps lands in band [1..2].,P_center leaked,yes
+62,main_062,C3,3 - symbolic validate-and-repair,lesson_01_002,2,validated,schema_lesson_01_002_refined.txt,yes,3,false,,,,,yes
+63,main_063,C3,3 - symbolic validate-and-repair,lesson_01_003,1,validated,schema_lesson_01_003_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,,yes
+64,main_064,C3,3 - symbolic validate-and-repair,lesson_03_001,5,validated,schema_lesson_03_001_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..1].,,yes
+65,main_065,C3,3 - symbolic validate-and-repair,lesson_03_002,2,validated,schema_lesson_03_002_refined.txt,yes,1,true,,true,1 in-scope steps lands in band [1..1].,,yes
+66,main_066,C3,3 - symbolic validate-and-repair,lesson_03_003,6,validated,schema_lesson_03_003_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..1].,,yes
+67,main_067,C3,3 - symbolic validate-and-repair,lesson_05_001,6,validated,schema_lesson_05_001_refined.txt,yes,3,false,,,,,yes
+68,main_068,C3,3 - symbolic validate-and-repair,lesson_05_002,1,validated,schema_lesson_05_002_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,"markdown ""# Problem"" header",yes
+69,main_069,C3,3 - symbolic validate-and-repair,lesson_05_003,3,validated,schema_lesson_05_003_refined.txt,yes,3,false,,,,,yes
+70,main_070,C3,3 - symbolic validate-and-repair,lesson_06_001,1,validated,schema_lesson_06_001_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,,yes
+71,main_071,C3,3 - symbolic validate-and-repair,lesson_06_002,3,validated,schema_lesson_06_002_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,,yes
+72,main_072,C3,3 - symbolic validate-and-repair,lesson_06_003,4,validated,schema_lesson_06_003_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,,yes
+73,main_073,C3,3 - symbolic validate-and-repair,lesson_08_001,2,validated,schema_lesson_08_001_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..1].,,yes
+74,main_074,C3,3 - symbolic validate-and-repair,lesson_08_002,1,validated,schema_lesson_08_002_refined.txt,yes,1,false,,,,,yes
+75,main_075,C3,3 - symbolic validate-and-repair,lesson_08_003,,validated,schema_lesson_08_003_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..1].,prose-layer meta-commentary (held out),no - held out
+76,main_076,C3,3 - symbolic validate-and-repair,lesson_09_001,6,validated,schema_lesson_09_001_refined.txt,yes,1,true,,true,1 in-scope steps lands in band [1..3].,,yes
+77,main_077,C3,3 - symbolic validate-and-repair,lesson_09_002,5,validated,schema_lesson_09_002_refined.txt,yes,3,false,,,,,yes
+78,main_078,C3,3 - symbolic validate-and-repair,lesson_09_003,3,validated,schema_lesson_09_003_refined.txt,no - functional NL shipped,3,false,,false,"A 2-step path uses the lesson skill, but a cheaper 1-step in-scope path skips it, so a student can solve this below level. Retarget or change the givens so the skill path is the shortest route (for altitude/geometric-mean lessons, target the altitude or a hypotenuse segment rather than a leg or the hypotenuse).",,yes
+79,main_079,C3,3 - symbolic validate-and-repair,lesson_10_001,6,validated,schema_lesson_10_001_refined.txt,yes,1,true,,true,1 in-scope steps lands in band [1..2].,,yes
+80,main_080,C3,3 - symbolic validate-and-repair,lesson_10_002,2,validated,schema_lesson_10_002_refined.txt,yes,3,false,,,,,yes
+81,main_081,C3,3 - symbolic validate-and-repair,lesson_10_003,4,validated,schema_lesson_10_003_refined.txt,no - functional NL shipped,3,false,,false,"Solvable in 1 in-scope step(s), but NO derivation uses lesson lesson_10's own skill — the problem is solved entirely with prior-lesson methods. Rebuild so the lesson's skill is load-bearing: change the target, the givens, or the declared relationship so the intended method is required.",,yes
+82,main_082,C3,3 - symbolic validate-and-repair,lesson_14_001,2,validated,schema_lesson_14_001_refined.txt,no - functional NL shipped,3,false,,false,"Solvable in 1 in-scope step(s), but NO derivation uses lesson lesson_14's own skill — the problem is solved entirely with prior-lesson methods. Rebuild so the lesson's skill is load-bearing: change the target, the givens, or the declared relationship so the intended method is required.",,yes
+83,main_083,C3,3 - symbolic validate-and-repair,lesson_14_002,4,validated,schema_lesson_14_002_refined.txt,no - functional NL shipped,3,false,,false,"Solvable in 1 in-scope step(s), but NO derivation uses lesson lesson_14's own skill — the problem is solved entirely with prior-lesson methods. Rebuild so the lesson's skill is load-bearing: change the target, the givens, or the declared relationship so the intended method is required.",,yes
+84,main_084,C3,3 - symbolic validate-and-repair,lesson_14_003,5,validated,schema_lesson_14_003_refined.txt,no - functional NL shipped,3,false,,false,1 in-scope steps is below the lesson floor of 2.,,yes
+85,main_085,C3,3 - symbolic validate-and-repair,lesson_15_001,4,validated,schema_lesson_15_001_refined.txt,no - functional NL shipped,3,false,,false,"Solvable in 1 in-scope step(s), but NO derivation uses lesson lesson_15's own skill — the problem is solved entirely with prior-lesson methods. Rebuild so the lesson's skill is load-bearing: change the target, the givens, or the declared relationship so the intended method is required.",,yes
+86,main_086,C3,3 - symbolic validate-and-repair,lesson_15_002,3,validated,schema_lesson_15_002_refined.txt,yes,2,true,,true,1 in-scope steps lands in band [1..2].,,yes
+87,main_087,C3,3 - symbolic validate-and-repair,lesson_15_003,5,validated,schema_lesson_15_003_refined.txt,no - functional NL shipped,3,false,,false,"Solvable in 1 in-scope step(s), but NO derivation uses lesson lesson_15's own skill — the problem is solved entirely with prior-lesson methods. Rebuild so the lesson's skill is load-bearing: change the target, the givens, or the declared relationship so the intended method is required.",,yes
+88,main_088,C3,3 - symbolic validate-and-repair,lesson_16_001,4,validated,schema_lesson_16_001_refined.txt,yes,3,true,,true,2 in-scope steps lands in band [2..3].,,yes
+89,main_089,C3,3 - symbolic validate-and-repair,lesson_16_002,5,validated,schema_lesson_16_002_refined.txt,no - functional NL shipped,3,false,,false,1 in-scope steps is below the lesson floor of 2.,,yes
+90,main_090,C3,3 - symbolic validate-and-repair,lesson_16_003,3,validated,schema_lesson_16_003_refined.txt,yes,2,true,,true,2 in-scope steps lands in band [2..3].,,yes

@@ -97,6 +97,29 @@ def load_set(set_no: int) -> tuple[str, list[dict]]:
     return data.get("lesson_context", ""), probs
 
 
+def load_set_meta(set_no: int) -> dict[str, dict]:
+    """
+    Researcher-facing keys per item_id: which pipeline produced it, which seed
+    schema it came from, and which set it is in.
+
+    Deliberately separate from load_set(): these values are looked up
+    server-side when a rater submits and written straight to the responses tab.
+    They never reach the browser, so the study stays blind while the sheet
+    still says which pipeline each rating belongs to.
+    """
+    path = SURVEY_DATA / f"main_set{set_no}.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {p["item_id"]: {"condition": p.get("condition", ""),
+                           "seed": p.get("seed", ""),
+                           "set": str(set_no)}
+            for p in data["problems"]}
+
+
+META_COLS = ["condition", "seed", "set"]
+
+
 def _params() -> dict:
     """`set` comes from our own link; Prolific appends PID / STUDY_ID / SESSION_ID."""
     qp = st.query_params
@@ -125,8 +148,9 @@ def save_draft(pid: str, ratings: dict, idx: int, total: int) -> None:
     storage.save_progress(SCOPE, pid, "", answered, total, f"problem {idx + 1} of {total}")
 
 
-def submit(pid: str, ratings: dict) -> None:
-    storage.submit_response(SCOPE, pid, pid, ratings, [f for f, _, _, _ in RUBRIC])
+def submit(pid: str, ratings: dict, set_no: int) -> None:
+    storage.submit_response(SCOPE, pid, pid, ratings, [f for f, _, _, _ in RUBRIC],
+                            meta=load_set_meta(set_no), meta_cols=META_COLS)
     storage.delete_draft(SCOPE, pid)
 
 
@@ -292,7 +316,7 @@ def main() -> None:
         st.session_state.idx = idx + 1
         st.rerun()
     elif submit_click:
-        submit(pid, ratings)
+        submit(pid, ratings, set_no)
         st.session_state.step = "done"
         st.rerun()
 

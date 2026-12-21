@@ -155,6 +155,13 @@ def test_full_session_writes_one_row_per_item(env, coded):
     assert set(df["geometric_accuracy"]) == {4}
     assert set(df["lesson_alignment"]) == {3}
     assert set(df["linguistic_clarity"]) == {2}
+    # researcher-facing provenance, written server-side at submit time
+    assert set(df["condition"]) == {"C1", "C2", "C3"}
+    assert set(df["set"]) == {1}
+    meta = app.load_set_meta(1)
+    for _, row in df.iterrows():
+        assert row["condition"] == meta[row["item_id"]]["condition"]
+        assert row["seed"] == meta[row["item_id"]]["seed"]
 
 
 def test_resume_returns_to_the_unfinished_problem(env, coded):
@@ -191,3 +198,32 @@ def test_each_set_boots_and_serves_its_own_items(env, coded):
         _, probs = app.load_set(i)
         assert probs[0]["text"][:40] in " ".join(m.value for m in at.markdown), \
             f"set {i} did not serve its own first problem"
+
+
+# --------------------------------------------------------------- provenance
+def test_condition_is_recorded_but_never_sent_to_the_browser(env, coded):
+    """The sheet must say which pipeline each rating belongs to; the rater must not."""
+    for i in range(1, app.N_SETS + 1):
+        meta = app.load_set_meta(i)
+        _, probs = app.load_set(i)
+        assert set(meta) == {p["item_id"] for p in probs}, f"set {i} meta/item mismatch"
+        assert all(m["condition"] in {"C1", "C2", "C3"} for m in meta.values())
+        assert all(m["set"] == str(i) for m in meta.values())
+        # the blind loader still leaks nothing
+        assert all(set(p) == {"item_id", "text"} for p in probs)
+
+
+def test_meta_columns_are_appended_after_submitted_at(env, coded):
+    """Existing tabs keep a valid header: provenance goes on the end, not the middle."""
+    at = _begin(_boot(6, "t07"))
+    _, probs = app.load_set(6)
+    for n in range(len(probs)):
+        _score(at, (1, 1, 1))
+        at = _click(at, "Next" if n < len(probs) - 1 else "Submit ratings")
+    assert not at.exception
+    import pandas as pd
+    df = pd.read_csv(storage.LOCAL_DIR[SCOPE] / "responses.csv")
+    assert list(df.columns) == ["evaluator_email", "evaluator_name", "item_id",
+                               "geometric_accuracy", "lesson_alignment",
+                               "linguistic_clarity", "submitted_at",
+                               "condition", "seed", "set"]

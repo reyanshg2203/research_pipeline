@@ -219,10 +219,22 @@ def save_progress(scope: str, email: str, name: str, answered: int, total: int,
 
 
 def submit_response(scope: str, email: str, name: str, ratings: dict,
-                    dims: list[str]) -> None:
-    """One row per (rater, item) — the shape irr_report.py and your analysis want."""
+                    dims: list[str], meta: dict[str, dict] | None = None,
+                    meta_cols: list[str] | None = None) -> None:
+    """
+    One row per (rater, item) — the shape irr_report.py and your analysis want.
+
+    `meta_cols` names extra researcher-facing columns (e.g. condition, seed) and
+    `meta` supplies their values per item_id. They are appended AFTER
+    submitted_at, so a tab written without them keeps a valid header. The rater
+    never sees these values: they are looked up server-side at submit time from
+    the manifest, not round-tripped through the browser.
+    """
     ts = _now()
-    rows = [[email, name, item_id, *[scores.get(d, "") for d in dims], ts]
+    meta = meta or {}
+    meta_cols = meta_cols or []
+    rows = [[email, name, item_id, *[scores.get(d, "") for d in dims], ts,
+             *[meta.get(item_id, {}).get(c, "") for c in meta_cols]]
             for item_id, scores in sorted(ratings.items())]
     if _backend() == "sheets":
         ws = _tab(scope, "responses")
@@ -232,7 +244,8 @@ def submit_response(scope: str, email: str, name: str, ratings: dict,
     d = LOCAL_DIR[scope]
     d.mkdir(parents=True, exist_ok=True)
     csv = d / ("calibration_responses.csv" if scope == "cal" else "responses.csv")
-    cols = ["evaluator_email", "evaluator_name", "item_id", *dims, "submitted_at"]
+    cols = ["evaluator_email", "evaluator_name", "item_id", *dims, "submitted_at",
+            *meta_cols]
     df = pd.DataFrame(rows, columns=cols)
     if csv.is_file():
         df = pd.concat([pd.read_csv(csv), df], ignore_index=True)
