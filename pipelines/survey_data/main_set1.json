@@ -1,97 +1,349 @@
 {
-  "_README": "Main study set 1 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "_README": "Main study set 1 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. Each problem carries the IM Geometry Unit 3 lesson it targets, with a link to the free Kendall Hunt edition. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
   "set": 1,
-  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "lesson_context": "Each problem names the specific IM lesson it was written for. Open that lesson and judge alignment against its objectives.",
   "problems": [
     {
       "item_id": "main_007",
       "condition": "C1",
       "seed": "lesson_05_001",
-      "text": "Let triangle ABC be a triangle with sides AB = 14, BC = 16, AC = 10. Let triangle MNP be a\ntriangle with sides NP = 8, MP = 5. Let segment MN be a midsegment segment. Let segment NP be a\nmidsegment segment. Let segment MP be a midsegment segment. Let point M be a point on AB. Let\npoint N be a point on BC. Let point P be a point on AC. ABC is dilated to form MNP with scale factor\n0.5, centered at point A. Segment MN is parallel to AC. Segment NP is parallel to AB. Segment MP is\nparallel to BC. Find the length of MN."
+      "text": "Let triangle ABC be a triangle with sides AB = 14, BC = 16, AC = 10. Let triangle MNP be a\ntriangle with sides NP = 8, MP = 5. Let segment MN be a midsegment segment. Let segment NP be a\nmidsegment segment. Let segment MP be a midsegment segment. Let point M be a point on AB. Let\npoint N be a point on BC. Let point P be a point on AC. ABC is dilated to form MNP with scale factor\n0.5, centered at point A. Segment MN is parallel to AC. Segment NP is parallel to AB. Segment MP is\nparallel to BC. Find the length of MN.",
+      "lesson_id": "lesson_05",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 5,
+        "title": "Splitting Triangle Sides with Dilation, Part 1",
+        "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+        "learning_goals": [
+          "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+          "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+        "note": ""
+      }
     },
     {
       "item_id": "main_013",
       "condition": "C1",
       "seed": "lesson_08_001",
-      "text": "Let triangle ABC be a equilateral triangle with sides AB = 8, BC = 8, AC = 8, where ∠A = 60°, ∠B\n= 60°, ∠C = 60°. Let triangle DEF be a equilateral triangle with sides DE = 12, EF = 12, DF = 12,\nwhere ∠D = 60°, ∠E = 60°, ∠F = 60°. Triangle ABC is similar to triangle DEF by SSS similarity with\nscale factor 1.5. Find the length of AB in ABC."
+      "text": "Let triangle ABC be a equilateral triangle with sides AB = 8, BC = 8, AC = 8, where ∠A = 60°, ∠B\n= 60°, ∠C = 60°. Let triangle DEF be a equilateral triangle with sides DE = 12, EF = 12, DF = 12,\nwhere ∠D = 60°, ∠E = 60°, ∠F = 60°. Triangle ABC is similar to triangle DEF by SSS similarity with\nscale factor 1.5. Find the length of AB in ABC.",
+      "lesson_id": "lesson_08",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 8,
+        "title": "Are They All Similar?",
+        "student_facing_goal": "Let’s prove that figures are similar.",
+        "learning_goals": [
+          "Critique a proof that uses similarity (in writing).",
+          "Prove theorems about triangles and other figures using similarity."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
+        "note": ""
+      }
     },
     {
       "item_id": "main_014",
       "condition": "C1",
       "seed": "lesson_08_002",
-      "text": "Let point O be a point on c. Let point P be a point on d. Let circle c be a circle with radius 3. Let\ncircle d be a circle with radius 7. c is dilated to form d with scale factor 7, centered at point O. Find the\nradius of circle d."
+      "text": "Let point O be a point on c. Let point P be a point on d. Let circle c be a circle with radius 3. Let\ncircle d be a circle with radius 7. c is dilated to form d with scale factor 7, centered at point O. Find the\nradius of circle d.",
+      "lesson_id": "lesson_08",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 8,
+        "title": "Are They All Similar?",
+        "student_facing_goal": "Let’s prove that figures are similar.",
+        "learning_goals": [
+          "Critique a proof that uses similarity (in writing).",
+          "Prove theorems about triangles and other figures using similarity."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
+        "note": ""
+      }
     },
     {
       "item_id": "main_018",
       "condition": "C1",
       "seed": "lesson_09_003",
-      "text": "Let triangle JKL be a triangle with sides JK = 5, where ∠J = 28°, ∠L = 112°. Let triangle MNO be a\ntriangle with sides MN = 8, where ∠N = 40°, ∠O = 112°. The interior angles of triangle JKL (∠J, ∠K,\n∠L) sum to 180°. The interior angles of triangle MNO (∠M, ∠N, ∠O) sum to 180°. Find the measure of\n∠K in JKL."
+      "text": "Let triangle JKL be a triangle with sides JK = 5, where ∠J = 28°, ∠L = 112°. Let triangle MNO be a\ntriangle with sides MN = 8, where ∠N = 40°, ∠O = 112°. The interior angles of triangle JKL (∠J, ∠K,\n∠L) sum to 180°. The interior angles of triangle MNO (∠M, ∠N, ∠O) sum to 180°. Find the measure of\n∠K in JKL.",
+      "lesson_id": "lesson_09",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 9,
+        "title": "Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that some triangles are similar.",
+        "learning_goals": [
+          "Prove the Angle-Angle Triangle Similarity Theorem (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/9/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/9/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 9: Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_024",
       "condition": "C1",
       "seed": "lesson_14_003",
-      "text": "Let triangle PQR be a right triangle with sides PQ = 9, QR = 12, PR = 15. Let triangle PSR be a\nright triangle with sides PR = 15. Let segment QS be a altitude segment perpendicular to PR. Altitude\nQS is drawn to hypotenuse PR, dividing it into segments PS and SR. Altitude QS is the geometric\nmean of segments PS and SR. Find the length of QS."
+      "text": "Let triangle PQR be a right triangle with sides PQ = 9, QR = 12, PR = 15. Let triangle PSR be a\nright triangle with sides PR = 15. Let segment QS be a altitude segment perpendicular to PR. Altitude\nQS is drawn to hypotenuse PR, dividing it into segments PS and SR. Altitude QS is the geometric\nmean of segments PS and SR. Find the length of QS.",
+      "lesson_id": "lesson_14",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 14,
+        "title": "Proving the Pythagorean Theorem",
+        "student_facing_goal": "Let’s prove the Pythagorean Theorem.",
+        "learning_goals": [
+          "Prove the Pythagorean Theorem (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+        "note": ""
+      }
     },
     {
       "item_id": "main_031",
       "condition": "C2",
       "seed": "lesson_01_001",
-      "text": "A graphic designer is creating a reduced version of a quadrilateral logo. The original logo is\nquadrilateral ABCD with side lengths AB = 8 cm, BC = 6 cm, CD = 10 cm, and DA = 12 cm. The\ndesigner uses a dilation with scale factor 0.5 and center O to shrink the logo to create quadrilateral\nMNPQ, where A → M, B → N, C → P, and D → Q.\nWhat is the perimeter of the reduced logo MNPQ?"
+      "text": "A graphic designer is creating a reduced version of a quadrilateral logo. The original logo is\nquadrilateral ABCD with side lengths AB = 8 cm, BC = 6 cm, CD = 10 cm, and DA = 12 cm. The\ndesigner uses a dilation with scale factor 0.5 and center O to shrink the logo to create quadrilateral\nMNPQ, where A → M, B → N, C → P, and D → Q.\nWhat is the perimeter of the reduced logo MNPQ?",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_034",
       "condition": "C2",
       "seed": "lesson_03_001",
-      "text": "A graphic designer is creating a scaled-down version of a triangular logo. The original logo is\ntriangle ABC with sides AB = 5 cm, BC = 7 cm, and AC = 8 cm. The designer will dilate this triangle\nwith a scale factor of 0.6, using point P as the center of dilation, to create the new logo triangle A'B'C'.\nPoint P is located 10 cm from vertex A.\n(a) What is the perimeter of the new scaled-down logo?\n(b) How far is point P from vertex A' after the dilation?"
+      "text": "A graphic designer is creating a scaled-down version of a triangular logo. The original logo is\ntriangle ABC with sides AB = 5 cm, BC = 7 cm, and AC = 8 cm. The designer will dilate this triangle\nwith a scale factor of 0.6, using point P as the center of dilation, to create the new logo triangle A'B'C'.\nPoint P is located 10 cm from vertex A.\n(a) What is the perimeter of the new scaled-down logo?\n(b) How far is point P from vertex A' after the dilation?",
+      "lesson_id": "lesson_03",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 3,
+        "title": "Measuring Dilations",
+        "student_facing_goal": "Let’s dilate polygons.",
+        "learning_goals": [
+          "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+          "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_035",
       "condition": "C2",
       "seed": "lesson_03_002",
-      "text": "A graphic designer is creating a pattern for a decorative tile. She has a quadrilateral design\nABCD with sides AB = 5 cm, BC = 7 cm, CD = 6 cm, and DA = 8 cm. To create a smaller version of\nthe design, she dilates the quadrilateral from a fixed center point O by a scale factor k, producing the\nimage A'B'C'D'. After the dilation, the length of side B'C' is 3.5 cm.\n\n(a) What is the scale factor k of this dilation?\n(b) What is the length of side A'B' in the dilated quadrilateral?\n(c) If the distance from O to vertex A is OA = 12 cm, what is the distance OA' from O to the image\nvertex A'?"
+      "text": "A graphic designer is creating a pattern for a decorative tile. She has a quadrilateral design\nABCD with sides AB = 5 cm, BC = 7 cm, CD = 6 cm, and DA = 8 cm. To create a smaller version of\nthe design, she dilates the quadrilateral from a fixed center point O by a scale factor k, producing the\nimage A'B'C'D'. After the dilation, the length of side B'C' is 3.5 cm.\n\n(a) What is the scale factor k of this dilation?\n(b) What is the length of side A'B' in the dilated quadrilateral?\n(c) If the distance from O to vertex A is OA = 12 cm, what is the distance OA' from O to the image\nvertex A'?",
+      "lesson_id": "lesson_03",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 3,
+        "title": "Measuring Dilations",
+        "student_facing_goal": "Let’s dilate polygons.",
+        "learning_goals": [
+          "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+          "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_042",
       "condition": "C2",
       "seed": "lesson_06_003",
-      "text": "Two landscape architects are designing triangular garden plots. The first garden plot is triangle\nMNO with sides MN = 10 feet, NO = 14 feet, and MO = 12 feet. A nearby school wants a larger\nversion of this garden using the same shape but with NO = 21 feet. The larger garden is triangle\nPQR, where the sides correspond as follows: side MN corresponds to side PQ, side NO corresponds\nto side QR, and side MO corresponds to side PR.\n(a) Write a similarity statement for the two triangles.\n(b) What is the scale factor of the dilation that takes triangle MNO onto triangle PQR?\n(c) Find the length of side PQ in the larger garden plot.\n(d) Describe a sequence of rigid motions and a dilation that would map triangle MNO onto triangle\nPQR. Explain why your sequence works."
+      "text": "Two landscape architects are designing triangular garden plots. The first garden plot is triangle\nMNO with sides MN = 10 feet, NO = 14 feet, and MO = 12 feet. A nearby school wants a larger\nversion of this garden using the same shape but with NO = 21 feet. The larger garden is triangle\nPQR, where the sides correspond as follows: side MN corresponds to side PQ, side NO corresponds\nto side QR, and side MO corresponds to side PR.\n(a) Write a similarity statement for the two triangles.\n(b) What is the scale factor of the dilation that takes triangle MNO onto triangle PQR?\n(c) Find the length of side PQ in the larger garden plot.\n(d) Describe a sequence of rigid motions and a dilation that would map triangle MNO onto triangle\nPQR. Explain why your sequence works.",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_051",
       "condition": "C2",
       "seed": "lesson_10_003",
-      "text": "Two triangular garden plots are being designed for a community landscape project. The first plot,\nJKL, has side lengths JK = 8 feet, KL = 10 feet, and JL = 12 feet. The second plot, DEF, has side\nlengths DE = 12 feet, EF = 15 feet, and DF = 18 feet.\nA landscape designer needs to know whether the two plots have the same shape so she can adapt\nher sprinkler layout from one plot to the other.\n(a) Prove that triangles JKL and DEF are similar using the Side-Side-Side Triangle Similarity\nTheorem. In your proof, explain how a dilation followed by a sequence of rigid motions (or a\ncongruence theorem) shows the triangles must be similar.\n(b) Determine which angle in triangle DEF corresponds to angle L in triangle JKL. Explain your\nreasoning by identifying how the vertices correspond based on the side ratios.\n(c) Use the Law of Cosines to find the measure of angle L in triangle JKL. Then state the measure of\nthe corresponding angle in triangle DEF."
+      "text": "Two triangular garden plots are being designed for a community landscape project. The first plot,\nJKL, has side lengths JK = 8 feet, KL = 10 feet, and JL = 12 feet. The second plot, DEF, has side\nlengths DE = 12 feet, EF = 15 feet, and DF = 18 feet.\nA landscape designer needs to know whether the two plots have the same shape so she can adapt\nher sprinkler layout from one plot to the other.\n(a) Prove that triangles JKL and DEF are similar using the Side-Side-Side Triangle Similarity\nTheorem. In your proof, explain how a dilation followed by a sequence of rigid motions (or a\ncongruence theorem) shows the triangles must be similar.\n(b) Determine which angle in triangle DEF corresponds to angle L in triangle JKL. Explain your\nreasoning by identifying how the vertices correspond based on the side ratios.\n(c) Use the Law of Cosines to find the measure of angle L in triangle JKL. Then state the measure of\nthe corresponding angle in triangle DEF.",
+      "lesson_id": "lesson_10",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 10,
+        "title": "Other Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that more triangles are similar.",
+        "learning_goals": [
+          "Prove the Side-Angle-Side and Side-Side-Side Triangle Similarity Theorems (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_061",
       "condition": "C3",
       "seed": "lesson_01_001",
-      "text": "A graphic designer is preparing two versions of a logo: the original design ABCD and a smaller\nversion MNPQ for use on business cards.\nThe original logo ABCD is a quadrilateral with sides AB = 8, BC = 6, CD = 10, and DA = 12. To create\nthe business card version, the designer dilates the original from a fixed center point P_center using a\nscale factor of 0.5, producing the smaller quadrilateral MNPQ.\nAfter the dilation, the designer measures two sides of the business card logo and finds that NP = 3\nand PQ = 5. Before printing thousands of cards, she needs to verify her work by calculating the\nremaining side. What should the length of MN be in the dilated logo MNPQ?"
+      "text": "A graphic designer is preparing two versions of a logo: the original design ABCD and a smaller\nversion MNPQ for use on business cards.\nThe original logo ABCD is a quadrilateral with sides AB = 8, BC = 6, CD = 10, and DA = 12. To create\nthe business card version, the designer dilates the original from a fixed center point P_center using a\nscale factor of 0.5, producing the smaller quadrilateral MNPQ.\nAfter the dilation, the designer measures two sides of the business card logo and finds that NP = 3\nand PQ = 5. Before printing thousands of cards, she needs to verify her work by calculating the\nremaining side. What should the length of MN be in the dilated logo MNPQ?",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_063",
       "condition": "C3",
       "seed": "lesson_01_003",
-      "text": "A toy manufacturer is creating two different video game controllers. The original controller UVW\nhas sides UV = 4 inches, VW = 3 inches, and WU = 5 inches. The company decides to make a larger\nversion, controller RST, which is a scaled copy of UVW with a scale factor of 3.\nThe designer knows that ST = 9 inches and TR = 15 inches on the larger controller. To complete the\ndesign, she needs to find the length of the third side, RS, so she can order the correct amount of\nmaterial for the casing.\nWhat is the length of RS?"
+      "text": "A toy manufacturer is creating two different video game controllers. The original controller UVW\nhas sides UV = 4 inches, VW = 3 inches, and WU = 5 inches. The company decides to make a larger\nversion, controller RST, which is a scaled copy of UVW with a scale factor of 3.\nThe designer knows that ST = 9 inches and TR = 15 inches on the larger controller. To complete the\ndesign, she needs to find the length of the third side, RS, so she can order the correct amount of\nmaterial for the casing.\nWhat is the length of RS?",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_068",
       "condition": "C3",
       "seed": "lesson_05_002",
-      "text": "# Problem\nA surveyor is mapping a triangular plot of land PQR with sides PQ = 30 meters and QR = 20 meters.\nShe notices that a fence line runs from point X on side PQ to point Y on side PR, dividing those two\nsides into segments.\nShe measures: - PX = 12 meters - XQ = 18 meters - PY = 9 meters - YR = 6 meters\nThe surveyor suspects that the fence line XY might be parallel to the third side QR. If the fence really\ndoes divide the two sides proportionally (which the triangle proportionality theorem tells us means XY\nmust be parallel to QR), how long is the fence line XY?"
+      "text": "# Problem\nA surveyor is mapping a triangular plot of land PQR with sides PQ = 30 meters and QR = 20 meters.\nShe notices that a fence line runs from point X on side PQ to point Y on side PR, dividing those two\nsides into segments.\nShe measures: - PX = 12 meters - XQ = 18 meters - PY = 9 meters - YR = 6 meters\nThe surveyor suspects that the fence line XY might be parallel to the third side QR. If the fence really\ndoes divide the two sides proportionally (which the triangle proportionality theorem tells us means XY\nmust be parallel to QR), how long is the fence line XY?",
+      "lesson_id": "lesson_05",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 5,
+        "title": "Splitting Triangle Sides with Dilation, Part 1",
+        "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+        "learning_goals": [
+          "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+          "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+        "note": ""
+      }
     },
     {
       "item_id": "main_070",
       "condition": "C3",
       "seed": "lesson_06_001",
-      "text": "A surveyor is mapping two triangular plots of land. The first plot, triangle ABC, has sides\nmeasuring AB = 6 meters, BC = 8 meters, and AC = 10 meters. The surveyor discovers that a second\nplot, triangle DEF, is similar to the first by SSS similarity, with a scale factor of 1.5. She has already\nmeasured two sides of the second plot: DE = 9 meters and DF = 15 meters.\nTo complete her map, she needs to find the length of the third side, EF. What should she record for\nthe length of EF?"
+      "text": "A surveyor is mapping two triangular plots of land. The first plot, triangle ABC, has sides\nmeasuring AB = 6 meters, BC = 8 meters, and AC = 10 meters. The surveyor discovers that a second\nplot, triangle DEF, is similar to the first by SSS similarity, with a scale factor of 1.5. She has already\nmeasured two sides of the second plot: DE = 9 meters and DF = 15 meters.\nTo complete her map, she needs to find the length of the third side, EF. What should she record for\nthe length of EF?",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_074",
       "condition": "C3",
       "seed": "lesson_08_002",
-      "text": "Two optical lenses are being designed for a camera system. The first lens, circle c, has a radius\nof 3 millimeters. An engineer needs to create a second, larger lens, circle d, by enlarging the first\ndesign. She dilates circle c from a fixed point O on the circle using a scale factor of 7, which produces\ncircle d. Point P lies on circle d.\nWhat is the radius of the enlarged lens d?"
+      "text": "Two optical lenses are being designed for a camera system. The first lens, circle c, has a radius\nof 3 millimeters. An engineer needs to create a second, larger lens, circle d, by enlarging the first\ndesign. She dilates circle c from a fixed point O on the circle using a scale factor of 7, which produces\ncircle d. Point P lies on circle d.\nWhat is the radius of the enlarged lens d?",
+      "lesson_id": "lesson_08",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 8,
+        "title": "Are They All Similar?",
+        "student_facing_goal": "Let’s prove that figures are similar.",
+        "learning_goals": [
+          "Critique a proof that uses similarity (in writing).",
+          "Prove theorems about triangles and other figures using similarity."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
+        "note": ""
+      }
     }
   ]
 }

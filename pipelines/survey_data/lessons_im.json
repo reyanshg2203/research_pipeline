@@ -1,0 +1,158 @@
+{
+  "lesson_01": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 1,
+    "title": "Scale Drawings",
+    "student_facing_goal": "Let’s make a scale drawing.",
+    "learning_goals": [
+      "Comprehend the terms “scale factor” and “dilation.”",
+      "Critique and create scaled drawings of figures (using words and other representations)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+    "note": ""
+  },
+  "lesson_03": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 3,
+    "title": "Measuring Dilations",
+    "student_facing_goal": "Let’s dilate polygons.",
+    "learning_goals": [
+      "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+      "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+    "note": ""
+  },
+  "lesson_05": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 5,
+    "title": "Splitting Triangle Sides with Dilation, Part 1",
+    "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+    "learning_goals": [
+      "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+      "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+    "note": ""
+  },
+  "lesson_06": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 6,
+    "title": "Connecting Similarity and Transformations",
+    "student_facing_goal": "Let’s identify similar figures.",
+    "learning_goals": [
+      "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+      "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+    "note": ""
+  },
+  "lesson_08": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 8,
+    "title": "Are They All Similar?",
+    "student_facing_goal": "Let’s prove that figures are similar.",
+    "learning_goals": [
+      "Critique a proof that uses similarity (in writing).",
+      "Prove theorems about triangles and other figures using similarity."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
+    "note": ""
+  },
+  "lesson_09": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 9,
+    "title": "Conditions for Triangle Similarity",
+    "student_facing_goal": "Let’s prove that some triangles are similar.",
+    "learning_goals": [
+      "Prove the Angle-Angle Triangle Similarity Theorem (in writing)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/9/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/9/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 9: Conditions for Triangle Similarity",
+    "note": ""
+  },
+  "lesson_10": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 10,
+    "title": "Other Conditions for Triangle Similarity",
+    "student_facing_goal": "Let’s prove that more triangles are similar.",
+    "learning_goals": [
+      "Prove the Side-Angle-Side and Side-Side-Side Triangle Similarity Theorems (in writing)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+    "note": ""
+  },
+  "lesson_14": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 14,
+    "title": "Proving the Pythagorean Theorem",
+    "student_facing_goal": "Let’s prove the Pythagorean Theorem.",
+    "learning_goals": [
+      "Prove the Pythagorean Theorem (using words and other representations)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+    "note": ""
+  },
+  "lesson_15": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": null,
+    "title": "The Converse of the Pythagorean Theorem",
+    "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
+    "learning_goals": [
+      "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
+      "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
+    "practice_url": "",
+    "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
+    "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+  },
+  "lesson_16": {
+    "im_course": "Geometry",
+    "im_unit": 3,
+    "im_unit_title": "Similarity",
+    "im_lesson": 15,
+    "title": "Finding All the Unknown Values in Triangles",
+    "student_facing_goal": "Let’s find all the unknown values in right triangles.",
+    "learning_goals": [
+      "Use similarity, proportionality, and the Pythagorean Theorem to solve problems involving right triangles (using words and other representations)."
+    ],
+    "url": "https://im.kendallhunt.com/HS/students/2/3/15/index.html",
+    "practice_url": "https://im.kendallhunt.com/HS/students/2/3/15/practice.html",
+    "label": "IM Geometry · Unit 3 Lesson 15: Finding All the Unknown Values in Triangles",
+    "note": ""
+  }
+}

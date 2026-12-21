@@ -105,13 +105,23 @@ def test_every_set_is_condition_balanced():
         assert max(mix.values()) - min(mix.values()) <= 1, f"set {i} is unbalanced: {mix}"
 
 
+ALLOWED_CLIENT_KEYS = {"item_id", "text", "lesson_id", "lesson"}
+
+
 def test_loader_strips_researcher_keys():
-    """condition and seed must not reach the browser — the study is blind."""
+    """
+    condition and seed must not reach the browser — the study is blind.
+
+    The lesson may: raters need it to judge Lesson Alignment, and it does not
+    identify the pipeline, since all three conditions draw on the same lessons.
+    """
     for i in range(1, app.N_SETS + 1):
         _, probs = app.load_set(i)
         assert probs, f"set {i} loaded empty"
         for p in probs:
-            assert set(p) == {"item_id", "text"}, f"set {i} leaks {set(p) - {'item_id','text'}}"
+            leaked = set(p) - ALLOWED_CLIENT_KEYS
+            assert not leaked, f"set {i} leaks {leaked}"
+            assert "condition" not in p and "seed" not in p, f"set {i} unblinded"
 
 
 # --------------------------------------------------------------- hard stops
@@ -210,7 +220,8 @@ def test_condition_is_recorded_but_never_sent_to_the_browser(env, coded):
         assert all(m["condition"] in {"C1", "C2", "C3"} for m in meta.values())
         assert all(m["set"] == str(i) for m in meta.values())
         # the blind loader still leaks nothing
-        assert all(set(p) == {"item_id", "text"} for p in probs)
+        assert all(not (set(p) - ALLOWED_CLIENT_KEYS) for p in probs)
+        assert all("condition" not in p and "seed" not in p for p in probs)
 
 
 def test_meta_columns_are_appended_after_submitted_at(env, coded):
@@ -227,3 +238,47 @@ def test_meta_columns_are_appended_after_submitted_at(env, coded):
                                "geometric_accuracy", "lesson_alignment",
                                "linguistic_clarity", "submitted_at",
                                "condition", "seed", "set"]
+
+
+# --------------------------------------------------------------- IM lessons
+def test_every_problem_carries_a_resolvable_im_lesson():
+    """
+    Lesson Alignment is rated against a specific IM lesson, so every problem
+    must name one and link somewhere real.
+    """
+    import json
+    catalog = json.loads((SURVEY_DATA / "lessons_im.json").read_text(encoding="utf-8"))
+    for i in range(1, app.N_SETS + 1):
+        _, probs = app.load_set(i)
+        for p in probs:
+            L = p["lesson"]
+            assert p["lesson_id"] in catalog, f"{p['item_id']} has an unknown lesson"
+            assert L["url"].startswith("https://im.kendallhunt.com/HS/students/2/3/"), \
+                f"{p['item_id']} links outside IM Geometry Unit 3: {L['url']}"
+            assert L["learning_goals"], f"{p['item_id']} lesson has no objectives"
+            assert L["label"], f"{p['item_id']} lesson has no label"
+
+
+def test_lesson_id_matches_the_seed():
+    """The lesson shown must be the one the problem was generated from."""
+    import json
+    for i in range(1, app.N_SETS + 1):
+        data = json.loads((SURVEY_DATA / f"main_set{i}.json").read_text(encoding="utf-8"))
+        for p in data["problems"]:
+            assert p["lesson_id"] == p["seed"].rsplit("_", 1)[0], \
+                f"{p['item_id']}: lesson {p['lesson_id']} != seed {p['seed']}"
+
+
+def test_lesson_16_maps_to_im_lesson_15():
+    """
+    Guards the renumbering. The files come from an edition whose Unit 3 had a
+    converse-of-Pythagoras lesson at 15; it was dropped and 16 -> 15. Linking
+    local lesson_16 to IM lesson 16 ("Bank Shot") would send raters to the
+    wrong lesson entirely.
+    """
+    import json
+    catalog = json.loads((SURVEY_DATA / "lessons_im.json").read_text(encoding="utf-8"))
+    assert catalog["lesson_16"]["im_lesson"] == 15
+    assert catalog["lesson_16"]["url"].endswith("/2/3/15/index.html")
+    assert catalog["lesson_15"]["im_lesson"] is None
+    assert catalog["lesson_15"]["note"], "the dropped lesson needs an explanation"

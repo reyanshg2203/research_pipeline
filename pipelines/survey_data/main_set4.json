@@ -1,97 +1,347 @@
 {
-  "_README": "Main study set 4 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "_README": "Main study set 4 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. Each problem carries the IM Geometry Unit 3 lesson it targets, with a link to the free Kendall Hunt edition. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
   "set": 4,
-  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "lesson_context": "Each problem names the specific IM lesson it was written for. Open that lesson and judge alignment against its objectives.",
   "problems": [
     {
       "item_id": "main_001",
       "condition": "C1",
       "seed": "lesson_01_001",
-      "text": "Let quadrilateral ABCD be a 4-sided figure with AB = 8, BC = 6, CD = 10, DA = 12. Let\nquadrilateral MNPQ be a 4-sided figure with NP = 3, PQ = 5. ABCD is dilated to form MNPQ with\nscale factor 0.5, centered at point P_center. Find the length of MN in MNPQ."
+      "text": "Let quadrilateral ABCD be a 4-sided figure with AB = 8, BC = 6, CD = 10, DA = 12. Let\nquadrilateral MNPQ be a 4-sided figure with NP = 3, PQ = 5. ABCD is dilated to form MNPQ with\nscale factor 0.5, centered at point P_center. Find the length of MN in MNPQ.",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_003",
       "condition": "C1",
       "seed": "lesson_01_003",
-      "text": "Let triangle RST be a 3-sided figure with RS = 12, ST = 9, TR = 15. Let triangle UVW be a 3-sided\nfigure with UV = 4, VW = 3, WU = 5. UVW is a scaled copy of RST. Find the length of RS in RST."
+      "text": "Let triangle RST be a 3-sided figure with RS = 12, ST = 9, TR = 15. Let triangle UVW be a 3-sided\nfigure with UV = 4, VW = 3, WU = 5. UVW is a scaled copy of RST. Find the length of RS in RST.",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_012",
       "condition": "C1",
       "seed": "lesson_06_003",
-      "text": "Let triangle MNO be a triangle with sides MN = 10, NO = 14, MO = 12, where ∠M = 45°, ∠N =\n65°, ∠O = 70°. Let triangle PQR be a triangle with sides QR = 21, PR = 18, where ∠P = 45°, ∠Q = 65°,\n∠R = 70°. Triangle MNO is similar to triangle PQR by AA similarity with scale factor 1.5 (congruent\nangle pairs: M ≅ P, N ≅ Q, O ≅ R). Find the length of PQ in PQR."
+      "text": "Let triangle MNO be a triangle with sides MN = 10, NO = 14, MO = 12, where ∠M = 45°, ∠N =\n65°, ∠O = 70°. Let triangle PQR be a triangle with sides QR = 21, PR = 18, where ∠P = 45°, ∠Q = 65°,\n∠R = 70°. Triangle MNO is similar to triangle PQR by AA similarity with scale factor 1.5 (congruent\nangle pairs: M ≅ P, N ≅ Q, O ≅ R). Find the length of PQ in PQR.",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_019",
       "condition": "C1",
       "seed": "lesson_10_001",
-      "text": "Let triangle PQR be a triangle with sides PQ = 9, QR = 12, PR = 15. Let triangle XYZ be a\ntriangle with sides XY = 6, YZ = 8. Triangle XYZ is similar to triangle PQR by SSS similarity with scale\nfactor 1.5. Find the length of XZ in XYZ."
+      "text": "Let triangle PQR be a triangle with sides PQ = 9, QR = 12, PR = 15. Let triangle XYZ be a\ntriangle with sides XY = 6, YZ = 8. Triangle XYZ is similar to triangle PQR by SSS similarity with scale\nfactor 1.5. Find the length of XZ in XYZ.",
+      "lesson_id": "lesson_10",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 10,
+        "title": "Other Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that more triangles are similar.",
+        "learning_goals": [
+          "Prove the Side-Angle-Side and Side-Side-Side Triangle Similarity Theorems (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_023",
       "condition": "C1",
       "seed": "lesson_14_002",
-      "text": "Let triangle DEF be a right triangle with sides DE = 7, EF = 24. Let segment GE be a altitude\nsegment perpendicular to DF. Altitude GE is drawn to hypotenuse DF, dividing it into segments DG\nand GF. Find the length of DF in DEF."
+      "text": "Let triangle DEF be a right triangle with sides DE = 7, EF = 24. Let segment GE be a altitude\nsegment perpendicular to DF. Altitude GE is drawn to hypotenuse DF, dividing it into segments DG\nand GF. Find the length of DF in DEF.",
+      "lesson_id": "lesson_14",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 14,
+        "title": "Proving the Pythagorean Theorem",
+        "student_facing_goal": "Let’s prove the Pythagorean Theorem.",
+        "learning_goals": [
+          "Prove the Pythagorean Theorem (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+        "note": ""
+      }
     },
     {
       "item_id": "main_033",
       "condition": "C2",
       "seed": "lesson_01_003",
-      "text": "An architect is designing a triangular sail for a new sailboat. The full-size sail RST has sides RS =\n12 feet and ST = 9 feet. To preview the design, the architect creates a scale model UVW with a scale\nfactor of 1/3 from triangle RST to triangle UVW.\nThe architect positions the scale model in a design software using a center of dilation P. The distance\nfrom P to point R on the full-size sail is 18 feet. Point U on the scale model is the image of point R\nunder the dilation with center P and scale factor 1/3.\nWhat is the distance from P to U?"
+      "text": "An architect is designing a triangular sail for a new sailboat. The full-size sail RST has sides RS =\n12 feet and ST = 9 feet. To preview the design, the architect creates a scale model UVW with a scale\nfactor of 1/3 from triangle RST to triangle UVW.\nThe architect positions the scale model in a design software using a center of dilation P. The distance\nfrom P to point R on the full-size sail is 18 feet. Point U on the scale model is the image of point R\nunder the dilation with center P and scale factor 1/3.\nWhat is the distance from P to U?",
+      "lesson_id": "lesson_01",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 1,
+        "title": "Scale Drawings",
+        "student_facing_goal": "Let’s make a scale drawing.",
+        "learning_goals": [
+          "Comprehend the terms “scale factor” and “dilation.”",
+          "Critique and create scaled drawings of figures (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/1/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/1/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 1: Scale Drawings",
+        "note": ""
+      }
     },
     {
       "item_id": "main_036",
       "condition": "C2",
       "seed": "lesson_03_003",
-      "text": "A graphic designer is enlarging a triangular logo. The original triangle PQR has sides PQ = 8 cm\nand QR = 6 cm. The designer creates an enlarged version P'Q'R' by dilating triangle PQR from center\npoint C with a scale factor of 5/2. What is the perimeter of the enlarged logo?"
+      "text": "A graphic designer is enlarging a triangular logo. The original triangle PQR has sides PQ = 8 cm\nand QR = 6 cm. The designer creates an enlarged version P'Q'R' by dilating triangle PQR from center\npoint C with a scale factor of 5/2. What is the perimeter of the enlarged logo?",
+      "lesson_id": "lesson_03",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 3,
+        "title": "Measuring Dilations",
+        "student_facing_goal": "Let’s dilate polygons.",
+        "learning_goals": [
+          "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+          "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_038",
       "condition": "C2",
       "seed": "lesson_05_002",
-      "text": "A designer is creating a triangular sail for a sailboat. The outer triangle PQR represents the full\nsail design, where PQ = 20 feet and PR = 15 feet, with QR = 25 feet.\nTo add a decorative reinforcement strip, the designer marks point X on side PQ and point Y on side\nPR such that the points divide the sides proportionally: PX = 12 feet and PY = 9 feet.\nUse the triangle proportionality theorem to determine whether segment XY is parallel to QR. If it is\nparallel, find the length of XY in feet."
+      "text": "A designer is creating a triangular sail for a sailboat. The outer triangle PQR represents the full\nsail design, where PQ = 20 feet and PR = 15 feet, with QR = 25 feet.\nTo add a decorative reinforcement strip, the designer marks point X on side PQ and point Y on side\nPR such that the points divide the sides proportionally: PX = 12 feet and PY = 9 feet.\nUse the triangle proportionality theorem to determine whether segment XY is parallel to QR. If it is\nparallel, find the length of XY in feet.",
+      "lesson_id": "lesson_05",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 5,
+        "title": "Splitting Triangle Sides with Dilation, Part 1",
+        "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+        "learning_goals": [
+          "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+          "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+        "note": ""
+      }
     },
     {
       "item_id": "main_039",
       "condition": "C2",
       "seed": "lesson_05_003",
-      "text": "A triangular garden has vertices D, E, and F. Paved pathways connect the midpoints G, H, and I\nof sides DE, EF, and DF respectively, forming a smaller triangular region in the center of the garden.\nThe three pathways have lengths: GH = 5 meters, HI = 6 meters, and GI = 4 meters.\na) Explain why the pathway GH is parallel to side DF of the original garden.\nb) What is the perimeter of the original triangle DEF?"
+      "text": "A triangular garden has vertices D, E, and F. Paved pathways connect the midpoints G, H, and I\nof sides DE, EF, and DF respectively, forming a smaller triangular region in the center of the garden.\nThe three pathways have lengths: GH = 5 meters, HI = 6 meters, and GI = 4 meters.\na) Explain why the pathway GH is parallel to side DF of the original garden.\nb) What is the perimeter of the original triangle DEF?",
+      "lesson_id": "lesson_05",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 5,
+        "title": "Splitting Triangle Sides with Dilation, Part 1",
+        "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+        "learning_goals": [
+          "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+          "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+        "note": ""
+      }
     },
     {
       "item_id": "main_044",
       "condition": "C2",
       "seed": "lesson_08_002",
-      "text": "A graphic designer is working with two circular logos. The original logo, circle c, has a center at\npoint O and a radius of 3 inches. The client requests a scaled-up version, circle d, with center at point\nP and a radius of 7 inches. The two logos need to be positioned so that they appear as if one is an\nenlarged version of the other on a poster.\nA colleague suggests the following sequence of transformations: First dilate circle c using center O\nand a scale factor of 7/3, then translate the image so its center coincides with point P.\n(a) Describe an alternative sequence of transformations (translation followed by a dilation) that would\ntake circle c exactly onto circle d, as shown in the lesson proof.\n(b) Will both sequences result in circle c coinciding exactly with circle d? Explain why or why not, and\njustify your reasoning using what you know about rigid transformations and dilations."
+      "text": "A graphic designer is working with two circular logos. The original logo, circle c, has a center at\npoint O and a radius of 3 inches. The client requests a scaled-up version, circle d, with center at point\nP and a radius of 7 inches. The two logos need to be positioned so that they appear as if one is an\nenlarged version of the other on a poster.\nA colleague suggests the following sequence of transformations: First dilate circle c using center O\nand a scale factor of 7/3, then translate the image so its center coincides with point P.\n(a) Describe an alternative sequence of transformations (translation followed by a dilation) that would\ntake circle c exactly onto circle d, as shown in the lesson proof.\n(b) Will both sequences result in circle c coinciding exactly with circle d? Explain why or why not, and\njustify your reasoning using what you know about rigid transformations and dilations.",
+      "lesson_id": "lesson_08",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 8,
+        "title": "Are They All Similar?",
+        "student_facing_goal": "Let’s prove that figures are similar.",
+        "learning_goals": [
+          "Critique a proof that uses similarity (in writing).",
+          "Prove theorems about triangles and other figures using similarity."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
+        "note": ""
+      }
     },
     {
       "item_id": "main_072",
       "condition": "C3",
       "seed": "lesson_06_003",
-      "text": "A surveyor is comparing two triangular plots of land. The original plot MNO has sides MN = 10\nmeters, NO = 14 meters, and MO = 12 meters. A developer wants to create a larger similar plot PQR\nfor a new project.\nThe surveyor confirms that triangle MNO is similar to triangle PQR by AA similarity, with a scale factor\nof 1.5. This means each side of PQR is 1.5 times the corresponding side in MNO.\nThe surveyor has already measured two sides of the new plot: QR = 21 meters and PR = 18 meters.\nBefore finalizing the land purchase, she needs to determine the third side of the plot.\nWhat is the length of PQ?"
+      "text": "A surveyor is comparing two triangular plots of land. The original plot MNO has sides MN = 10\nmeters, NO = 14 meters, and MO = 12 meters. A developer wants to create a larger similar plot PQR\nfor a new project.\nThe surveyor confirms that triangle MNO is similar to triangle PQR by AA similarity, with a scale factor\nof 1.5. This means each side of PQR is 1.5 times the corresponding side in MNO.\nThe surveyor has already measured two sides of the new plot: QR = 21 meters and PR = 18 meters.\nBefore finalizing the land purchase, she needs to determine the third side of the plot.\nWhat is the length of PQ?",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_081",
       "condition": "C3",
       "seed": "lesson_10_003",
-      "text": "Let triangle JKL be a triangle with sides JK = 8, KL = 10, JL = 12, where ∠L = 42°. Let triangle\nDEF be a triangle with sides DE = 12, EF = 15, DF = 18. Triangle JKL is similar to triangle DEF by\nSSS similarity with scale factor 1.5 (congruent angle pairs: J ≅ D, K ≅ E, L ≅ F). Find the measure of\n∠F in DEF."
+      "text": "Let triangle JKL be a triangle with sides JK = 8, KL = 10, JL = 12, where ∠L = 42°. Let triangle\nDEF be a triangle with sides DE = 12, EF = 15, DF = 18. Triangle JKL is similar to triangle DEF by\nSSS similarity with scale factor 1.5 (congruent angle pairs: J ≅ D, K ≅ E, L ≅ F). Find the measure of\n∠F in DEF.",
+      "lesson_id": "lesson_10",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 10,
+        "title": "Other Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that more triangles are similar.",
+        "learning_goals": [
+          "Prove the Side-Angle-Side and Side-Side-Side Triangle Similarity Theorems (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_083",
       "condition": "C3",
       "seed": "lesson_14_002",
-      "text": "Let triangle DEF be a right triangle with sides DE = 7, EF = 24. Let segment GE be a altitude\nsegment perpendicular to DF. Altitude GE is drawn to hypotenuse DF, dividing it into segments DG\nand GF. Find the length of DF in DEF."
+      "text": "Let triangle DEF be a right triangle with sides DE = 7, EF = 24. Let segment GE be a altitude\nsegment perpendicular to DF. Altitude GE is drawn to hypotenuse DF, dividing it into segments DG\nand GF. Find the length of DF in DEF.",
+      "lesson_id": "lesson_14",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 14,
+        "title": "Proving the Pythagorean Theorem",
+        "student_facing_goal": "Let’s prove the Pythagorean Theorem.",
+        "learning_goals": [
+          "Prove the Pythagorean Theorem (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+        "note": ""
+      }
     },
     {
       "item_id": "main_085",
       "condition": "C3",
       "seed": "lesson_15_001",
-      "text": "Let triangle ABC be a right triangle with sides AB = 12, BC = 9. Find the length of AC in ABC."
+      "text": "Let triangle ABC be a right triangle with sides AB = 12, BC = 9. Find the length of AC in ABC.",
+      "lesson_id": "lesson_15",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": null,
+        "title": "The Converse of the Pythagorean Theorem",
+        "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
+        "learning_goals": [
+          "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
+          "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
+        "practice_url": "",
+        "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
+        "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+      }
     },
     {
       "item_id": "main_088",
       "condition": "C3",
       "seed": "lesson_16_001",
-      "text": "A contractor is designing two similar roof trusses for a pair of buildings. The first truss, triangle\nPQR, is a right triangle with legs PQ = 9 feet and QR = 12 feet, meeting at the right angle Q. The\nsecond truss, triangle XYZ, is also a right triangle with a right angle at Y, and one of its legs measures\nXY = 6 feet.\nThe contractor knows that the two trusses are similar by AA similarity — specifically, the angles at Q\nand Y are congruent (both right angles), and the angles at P and X are also congruent. Because the\ntrusses have the same shape, the contractor can use the proportional relationships between\ncorresponding sides to find the unknown dimensions.\nWhat is the length of side YZ in the smaller truss XYZ?"
+      "text": "A contractor is designing two similar roof trusses for a pair of buildings. The first truss, triangle\nPQR, is a right triangle with legs PQ = 9 feet and QR = 12 feet, meeting at the right angle Q. The\nsecond truss, triangle XYZ, is also a right triangle with a right angle at Y, and one of its legs measures\nXY = 6 feet.\nThe contractor knows that the two trusses are similar by AA similarity — specifically, the angles at Q\nand Y are congruent (both right angles), and the angles at P and X are also congruent. Because the\ntrusses have the same shape, the contractor can use the proportional relationships between\ncorresponding sides to find the unknown dimensions.\nWhat is the length of side YZ in the smaller truss XYZ?",
+      "lesson_id": "lesson_16",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 15,
+        "title": "Finding All the Unknown Values in Triangles",
+        "student_facing_goal": "Let’s find all the unknown values in right triangles.",
+        "learning_goals": [
+          "Use similarity, proportionality, and the Pythagorean Theorem to solve problems involving right triangles (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/15/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/15/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 15: Finding All the Unknown Values in Triangles",
+        "note": ""
+      }
     }
   ]
 }

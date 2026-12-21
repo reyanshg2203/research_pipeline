@@ -1,97 +1,345 @@
 {
-  "_README": "Main study set 3 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "_README": "Main study set 3 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. Each problem carries the IM Geometry Unit 3 lesson it targets, with a link to the free Kendall Hunt edition. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
   "set": 3,
-  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "lesson_context": "Each problem names the specific IM lesson it was written for. Open that lesson and judge alignment against its objectives.",
   "problems": [
     {
       "item_id": "main_004",
       "condition": "C1",
       "seed": "lesson_03_001",
-      "text": "Let triangle ABC be a triangle with sides AB = 5, BC = 7, AC = 8. Let triangle A'B'C' be a triangle.\nABC is dilated to form A'B'C' with scale factor 0.6, centered at point P. Find the length of A'B' in\nA'B'C'."
+      "text": "Let triangle ABC be a triangle with sides AB = 5, BC = 7, AC = 8. Let triangle A'B'C' be a triangle.\nABC is dilated to form A'B'C' with scale factor 0.6, centered at point P. Find the length of A'B' in\nA'B'C'.",
+      "lesson_id": "lesson_03",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 3,
+        "title": "Measuring Dilations",
+        "student_facing_goal": "Let’s dilate polygons.",
+        "learning_goals": [
+          "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+          "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_005",
       "condition": "C1",
       "seed": "lesson_03_002",
-      "text": "Let quadrilateral ABCD be a 4-sided figure with AB = 5, BC = 7, CD = 6, DA = 8. Let quadrilateral\nA'B'C'D' be a 4-sided figure. ABCD is dilated to form A'B'C'D' with scale factor 0.5, centered at point\nO. Find the length of B'C' in A'B'C'D'."
+      "text": "Let quadrilateral ABCD be a 4-sided figure with AB = 5, BC = 7, CD = 6, DA = 8. Let quadrilateral\nA'B'C'D' be a 4-sided figure. ABCD is dilated to form A'B'C'D' with scale factor 0.5, centered at point\nO. Find the length of B'C' in A'B'C'D'.",
+      "lesson_id": "lesson_03",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 3,
+        "title": "Measuring Dilations",
+        "student_facing_goal": "Let’s dilate polygons.",
+        "learning_goals": [
+          "Comprehend that corresponding lengths in the original figure and image are in the same proportion.",
+          "Determine that dilating by a scale factor of k multiplies all lengths by k (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/3/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/3/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 3: Measuring Dilations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_010",
       "condition": "C1",
       "seed": "lesson_06_001",
-      "text": "Let triangle ABC be a triangle with sides AB = 6, BC = 8, AC = 10. Let triangle DEF be a triangle\nwith sides DE = 9, EF = 12, DF = 15. Triangle ABC is similar to triangle DEF by SSS similarity with\n\nscale factor 1.5. Find the length of EF in DEF."
+      "text": "Let triangle ABC be a triangle with sides AB = 6, BC = 8, AC = 10. Let triangle DEF be a triangle\nwith sides DE = 9, EF = 12, DF = 15. Triangle ABC is similar to triangle DEF by SSS similarity with\n\nscale factor 1.5. Find the length of EF in DEF.",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_011",
       "condition": "C1",
       "seed": "lesson_06_002",
-      "text": "Let quadrilateral PQRS be a 4-sided figure with PQ = 4, QR = 6, RS = 8, SP = 5. Let quadrilateral\nWXYZ be a 4-sided figure with WX = 6, XY = 9, YZ = 12, ZW = 7.5. Triangle PQRS is similar to\ntriangle WXYZ by SSS similarity with scale factor 1.5. Find the length of RS in PQRS."
+      "text": "Let quadrilateral PQRS be a 4-sided figure with PQ = 4, QR = 6, RS = 8, SP = 5. Let quadrilateral\nWXYZ be a 4-sided figure with WX = 6, XY = 9, YZ = 12, ZW = 7.5. Triangle PQRS is similar to\ntriangle WXYZ by SSS similarity with scale factor 1.5. Find the length of RS in PQRS.",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_029",
       "condition": "C1",
       "seed": "lesson_16_002",
-      "text": "Let triangle DEF be a right triangle with sides DE = 5, EF = 12. Let triangle GHI be a right triangle\nwith sides HI = 18. The interior angles of triangle DEF (∠D, ∠E, ∠F) sum to 180°. The interior angles\nof triangle GHI (∠G, ∠H, ∠I) sum to 180°. Angles E, H are congruent. Triangle DEF is similar to\ntriangle GHI by AA similarity with scale factor 1.5 (congruent angle pairs: E ≅ H). Find the length of\nGH in GHI."
+      "text": "Let triangle DEF be a right triangle with sides DE = 5, EF = 12. Let triangle GHI be a right triangle\nwith sides HI = 18. The interior angles of triangle DEF (∠D, ∠E, ∠F) sum to 180°. The interior angles\nof triangle GHI (∠G, ∠H, ∠I) sum to 180°. Angles E, H are congruent. Triangle DEF is similar to\ntriangle GHI by AA similarity with scale factor 1.5 (congruent angle pairs: E ≅ H). Find the length of\nGH in GHI.",
+      "lesson_id": "lesson_16",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 15,
+        "title": "Finding All the Unknown Values in Triangles",
+        "student_facing_goal": "Let’s find all the unknown values in right triangles.",
+        "learning_goals": [
+          "Use similarity, proportionality, and the Pythagorean Theorem to solve problems involving right triangles (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/15/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/15/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 15: Finding All the Unknown Values in Triangles",
+        "note": ""
+      }
     },
     {
       "item_id": "main_047",
       "condition": "C2",
       "seed": "lesson_09_002",
-      "text": "A welder in a steel fabrication shop is constructing two roof support brackets of different sizes.\nBoth brackets must have the same shape to fit the architectural design, but they will be scaled to\ndifferent proportions based on the building's requirements.\nThe first bracket (PQR) has angles ∠P = 35° and ∠Q = 65°, with the side PQ = 12 cm connecting\nthese two angles.\nThe second bracket (XYZ) has angles ∠X = 80° and ∠Y = 65°, with the side YZ = 18 cm connecting\nthe 65° angle to the third vertex.\n(a) Use the Triangle Angle Sum Theorem to find the measure of ∠R in bracket PQR.\n(b) Use the Triangle Angle Sum Theorem to find the measure of ∠Z in bracket XYZ.\n(c) Explain why the two brackets are similar using the Angle-Angle Triangle Similarity Theorem by\nidentifying two pairs of congruent corresponding angles.\n(d) Based on the Angle-Angle Triangle Similarity Theorem, the vertex correspondence is P↔Z, Q↔Y,\nand R↔X. This means side PQ in triangle PQR corresponds to side ZY in triangle XYZ. Use these\ncorresponding sides to find the scale factor from triangle PQR to triangle XYZ.\n(e) In bracket PQR, the side QR = 9 cm. From the vertex correspondence, side QR corresponds to\nside YX in triangle XYZ. Using the scale factor, find the length of the corresponding side YX. How\nlong should the welder cut the steel for the corresponding side in the larger bracket?"
+      "text": "A welder in a steel fabrication shop is constructing two roof support brackets of different sizes.\nBoth brackets must have the same shape to fit the architectural design, but they will be scaled to\ndifferent proportions based on the building's requirements.\nThe first bracket (PQR) has angles ∠P = 35° and ∠Q = 65°, with the side PQ = 12 cm connecting\nthese two angles.\nThe second bracket (XYZ) has angles ∠X = 80° and ∠Y = 65°, with the side YZ = 18 cm connecting\nthe 65° angle to the third vertex.\n(a) Use the Triangle Angle Sum Theorem to find the measure of ∠R in bracket PQR.\n(b) Use the Triangle Angle Sum Theorem to find the measure of ∠Z in bracket XYZ.\n(c) Explain why the two brackets are similar using the Angle-Angle Triangle Similarity Theorem by\nidentifying two pairs of congruent corresponding angles.\n(d) Based on the Angle-Angle Triangle Similarity Theorem, the vertex correspondence is P↔Z, Q↔Y,\nand R↔X. This means side PQ in triangle PQR corresponds to side ZY in triangle XYZ. Use these\ncorresponding sides to find the scale factor from triangle PQR to triangle XYZ.\n(e) In bracket PQR, the side QR = 9 cm. From the vertex correspondence, side QR corresponds to\nside YX in triangle XYZ. Using the scale factor, find the length of the corresponding side YX. How\nlong should the welder cut the steel for the corresponding side in the larger bracket?",
+      "lesson_id": "lesson_09",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 9,
+        "title": "Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that some triangles are similar.",
+        "learning_goals": [
+          "Prove the Angle-Angle Triangle Similarity Theorem (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/9/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/9/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 9: Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_048",
       "condition": "C2",
       "seed": "lesson_09_003",
-      "text": "Two triangular support brackets are being manufactured for a construction project. The brackets\nmust support equal load angles to function properly.\nThe first bracket is shaped like triangle JKL with ∠J = 28° and ∠L = 112°. One edge JK measures 5\ncm.\nThe second bracket is shaped like triangle MNO with ∠N = 40° and ∠O = 112°. One edge MN\nmeasures 8 cm.\n\nTo ensure the brackets work as a matched pair, an engineer needs to verify they are geometrically\nsimilar and then determine the length of edge NO on the second bracket.\na) Find the measure of ∠K in triangle JKL using the Triangle Angle Sum Theorem.\nb) Find the measure of ∠M in triangle MNO using the Triangle Angle Sum Theorem.\nc) Which angles in triangle JKL correspond to which angles in triangle MNO? Explain how you can\nuse the Angle-Angle (AA) Triangle Similarity Theorem to show that triangles JKL and MNO are\nsimilar.\nd) Since the triangles are similar, identify which sides correspond to each other (JK corresponds to\nMN, and KL corresponds to NO) and find the scale factor from triangle JKL to triangle MNO using\nthese sides.\ne) Using the Law of Sines, calculate the length of side KL in triangle JKL: KL = 5 · sin(28°)/sin(40°).\nRound your answer to two decimal places.\nf) A machinist needs to cut edge NO of the second bracket. Using the scale factor from part (d) and\nthe length of KL from part (e), how long should edge NO be? Round your answer to two decimal\nplaces."
+      "text": "Two triangular support brackets are being manufactured for a construction project. The brackets\nmust support equal load angles to function properly.\nThe first bracket is shaped like triangle JKL with ∠J = 28° and ∠L = 112°. One edge JK measures 5\ncm.\nThe second bracket is shaped like triangle MNO with ∠N = 40° and ∠O = 112°. One edge MN\nmeasures 8 cm.\n\nTo ensure the brackets work as a matched pair, an engineer needs to verify they are geometrically\nsimilar and then determine the length of edge NO on the second bracket.\na) Find the measure of ∠K in triangle JKL using the Triangle Angle Sum Theorem.\nb) Find the measure of ∠M in triangle MNO using the Triangle Angle Sum Theorem.\nc) Which angles in triangle JKL correspond to which angles in triangle MNO? Explain how you can\nuse the Angle-Angle (AA) Triangle Similarity Theorem to show that triangles JKL and MNO are\nsimilar.\nd) Since the triangles are similar, identify which sides correspond to each other (JK corresponds to\nMN, and KL corresponds to NO) and find the scale factor from triangle JKL to triangle MNO using\nthese sides.\ne) Using the Law of Sines, calculate the length of side KL in triangle JKL: KL = 5 · sin(28°)/sin(40°).\nRound your answer to two decimal places.\nf) A machinist needs to cut edge NO of the second bracket. Using the scale factor from part (d) and\nthe length of KL from part (e), how long should edge NO be? Round your answer to two decimal\nplaces.",
+      "lesson_id": "lesson_09",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 9,
+        "title": "Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that some triangles are similar.",
+        "learning_goals": [
+          "Prove the Angle-Angle Triangle Similarity Theorem (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/9/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/9/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 9: Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_050",
       "condition": "C2",
       "seed": "lesson_10_002",
-      "text": "A sailmaker is designing triangular sail panels. The first panel has sides of length 10 inches and\n14 inches, with an included angle of 48°. The second panel has sides of length 15 inches and 21\ninches, with an included angle of 48°. A third panel has sides of length 15 inches and 21 inches, with\nan included angle of 65°.\n(a) Are the first and second panels similar in shape? Explain your reasoning using the\nSide-Angle-Side Triangle Similarity Theorem.\n(b) Are the first and third panels similar in shape? Explain your reasoning.\n(c) For the first and second panels, identify the scale factor and use it to find the length of the third\n\nside of the second panel if the third side of the first panel is 18 inches."
+      "text": "A sailmaker is designing triangular sail panels. The first panel has sides of length 10 inches and\n14 inches, with an included angle of 48°. The second panel has sides of length 15 inches and 21\ninches, with an included angle of 48°. A third panel has sides of length 15 inches and 21 inches, with\nan included angle of 65°.\n(a) Are the first and second panels similar in shape? Explain your reasoning using the\nSide-Angle-Side Triangle Similarity Theorem.\n(b) Are the first and third panels similar in shape? Explain your reasoning.\n(c) For the first and second panels, identify the scale factor and use it to find the length of the third\n\nside of the second panel if the third side of the first panel is 18 inches.",
+      "lesson_id": "lesson_10",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 10,
+        "title": "Other Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that more triangles are similar.",
+        "learning_goals": [
+          "Prove the Side-Angle-Side and Side-Side-Side Triangle Similarity Theorems (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_055",
       "condition": "C2",
       "seed": "lesson_15_001",
-      "text": "A construction crew is building a triangular metal brace for a roof truss. The brace will have three\nsides measuring 9 feet, 12 feet, and 16 feet.\nBefore installation, the engineer needs to classify the triangle by its angles to ensure it meets safety\nstandards. Use the converse of the Pythagorean Theorem to determine whether this triangular brace\nis acute, right, or obtuse. Explain your reasoning."
+      "text": "A construction crew is building a triangular metal brace for a roof truss. The brace will have three\nsides measuring 9 feet, 12 feet, and 16 feet.\nBefore installation, the engineer needs to classify the triangle by its angles to ensure it meets safety\nstandards. Use the converse of the Pythagorean Theorem to determine whether this triangular brace\nis acute, right, or obtuse. Explain your reasoning.",
+      "lesson_id": "lesson_15",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": null,
+        "title": "The Converse of the Pythagorean Theorem",
+        "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
+        "learning_goals": [
+          "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
+          "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
+        "practice_url": "",
+        "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
+        "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+      }
     },
     {
       "item_id": "main_059",
       "condition": "C2",
       "seed": "lesson_16_002",
-      "text": "A metalworking company is creating two similar triangular support brackets for a structural\nreinforcement project. Both brackets are right triangles.\nThe first bracket, DEF, has a right angle at E, with DE = 5 inches and DF = 13 inches (the\nhypotenuse). The second bracket, GHI, is similar to DEF with a right angle at H, and side GI = 19.5\ninches (the hypotenuse, corresponding to DF).\nFirst, find the length of side EF in bracket DEF using the Pythagorean Theorem. Then, use the\nsimilarity relationship between the two triangles to find the length of side HI in bracket GHI, which\ncorresponds to side EF.\nWhat should the length of HI be?"
+      "text": "A metalworking company is creating two similar triangular support brackets for a structural\nreinforcement project. Both brackets are right triangles.\nThe first bracket, DEF, has a right angle at E, with DE = 5 inches and DF = 13 inches (the\nhypotenuse). The second bracket, GHI, is similar to DEF with a right angle at H, and side GI = 19.5\ninches (the hypotenuse, corresponding to DF).\nFirst, find the length of side EF in bracket DEF using the Pythagorean Theorem. Then, use the\nsimilarity relationship between the two triangles to find the length of side HI in bracket GHI, which\ncorresponds to side EF.\nWhat should the length of HI be?",
+      "lesson_id": "lesson_16",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 15,
+        "title": "Finding All the Unknown Values in Triangles",
+        "student_facing_goal": "Let’s find all the unknown values in right triangles.",
+        "learning_goals": [
+          "Use similarity, proportionality, and the Pythagorean Theorem to solve problems involving right triangles (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/15/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/15/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 15: Finding All the Unknown Values in Triangles",
+        "note": ""
+      }
     },
     {
       "item_id": "main_069",
       "condition": "C3",
       "seed": "lesson_05_003",
-      "text": "A triangular plot of land DEF has one side EF measuring 20 meters. A surveyor marks three\npoints—G on side DE, H on side EF, and I on side DF—such that each of these points is positioned\nexactly halfway along its respective side. When she connects these three midpoints to form triangle\nGHI, she creates a smaller triangle inside the original one.\nThe surveyor measures the sides of the inner triangle GHI and finds they are GH = 7 meters, HI = 10\nmeters, and GI = 8 meters. She notices that: - Segment GH is parallel to side DF - Segment HI is\n\nparallel to side DE - Segment GI is parallel to side EF\nThis inner triangle GHI is actually a dilation of the original triangle DEF, centered at vertex E with a\nscale factor of 0.5.\nTo complete her survey records, the surveyor needs to find the length of side DE in the original\ntriangle DEF. What is this length?"
+      "text": "A triangular plot of land DEF has one side EF measuring 20 meters. A surveyor marks three\npoints—G on side DE, H on side EF, and I on side DF—such that each of these points is positioned\nexactly halfway along its respective side. When she connects these three midpoints to form triangle\nGHI, she creates a smaller triangle inside the original one.\nThe surveyor measures the sides of the inner triangle GHI and finds they are GH = 7 meters, HI = 10\nmeters, and GI = 8 meters. She notices that: - Segment GH is parallel to side DF - Segment HI is\n\nparallel to side DE - Segment GI is parallel to side EF\nThis inner triangle GHI is actually a dilation of the original triangle DEF, centered at vertex E with a\nscale factor of 0.5.\nTo complete her survey records, the surveyor needs to find the length of side DE in the original\ntriangle DEF. What is this length?",
+      "lesson_id": "lesson_05",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 5,
+        "title": "Splitting Triangle Sides with Dilation, Part 1",
+        "student_facing_goal": "Let’s draw segments connecting midpoints of the sides of triangles.",
+        "learning_goals": [
+          "Justify that a segment dividing two sides of a triangle proportionally is parallel to the third side.",
+          "Prove that a segment connecting the midpoints of two sides of a triangle is parallel to and half the length of the third side (orally and in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/5/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/5/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 5: Splitting Triangle Sides with Dilation, Part 1",
+        "note": ""
+      }
     },
     {
       "item_id": "main_071",
       "condition": "C3",
       "seed": "lesson_06_002",
-      "text": "A designer is creating two similar decorative tile patterns. The first pattern, quadrilateral PQRS,\nhas sides PQ = 4, QR = 6, and SP = 5. The second pattern, quadrilateral WXYZ, has sides WX = 6,\nXY = 9, YZ = 12, and ZW = 7.5.\nThe designer confirms that quadrilateral PQRS is similar to quadrilateral WXYZ using Side-Side-Side\nsimilarity, with a scale factor of 1.5 from PQRS to WXYZ.\nTo complete the first tile pattern, the designer needs to find the length of the remaining side RS in\nquadrilateral PQRS. What should this length be?"
+      "text": "A designer is creating two similar decorative tile patterns. The first pattern, quadrilateral PQRS,\nhas sides PQ = 4, QR = 6, and SP = 5. The second pattern, quadrilateral WXYZ, has sides WX = 6,\nXY = 9, YZ = 12, and ZW = 7.5.\nThe designer confirms that quadrilateral PQRS is similar to quadrilateral WXYZ using Side-Side-Side\nsimilarity, with a scale factor of 1.5 from PQRS to WXYZ.\nTo complete the first tile pattern, the designer needs to find the length of the remaining side RS in\nquadrilateral PQRS. What should this length be?",
+      "lesson_id": "lesson_06",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 6,
+        "title": "Connecting Similarity and Transformations",
+        "student_facing_goal": "Let’s identify similar figures.",
+        "learning_goals": [
+          "Comprehend the definition of similarity in terms of dilations and rigid transformations.",
+          "Generate similarity statements about similar figures, and identify proportional relationships among corresponding side lengths (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/6/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/6/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 6: Connecting Similarity and Transformations",
+        "note": ""
+      }
     },
     {
       "item_id": "main_078",
       "condition": "C3",
       "seed": "lesson_09_003",
-      "text": "Let triangle JKL be a triangle with sides JK = 5, where ∠J = 28°, ∠L = 112°. Let triangle MNO be a\ntriangle with sides MN = 8, where ∠N = 40°, ∠O = 112°. The interior angles of triangle JKL (its interior\nangles) sum to 180°. The interior angles of triangle MNO (its interior angles) sum to 180°. Triangle\nMNO is similar to triangle JKL by AA similarity (congruent angle pairs: L ≅ O, J ≅ M). Find the\n\nmeasure of ∠K in JKL."
+      "text": "Let triangle JKL be a triangle with sides JK = 5, where ∠J = 28°, ∠L = 112°. Let triangle MNO be a\ntriangle with sides MN = 8, where ∠N = 40°, ∠O = 112°. The interior angles of triangle JKL (its interior\nangles) sum to 180°. The interior angles of triangle MNO (its interior angles) sum to 180°. Triangle\nMNO is similar to triangle JKL by AA similarity (congruent angle pairs: L ≅ O, J ≅ M). Find the\n\nmeasure of ∠K in JKL.",
+      "lesson_id": "lesson_09",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 9,
+        "title": "Conditions for Triangle Similarity",
+        "student_facing_goal": "Let’s prove that some triangles are similar.",
+        "learning_goals": [
+          "Prove the Angle-Angle Triangle Similarity Theorem (in writing)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/9/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/9/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 9: Conditions for Triangle Similarity",
+        "note": ""
+      }
     },
     {
       "item_id": "main_086",
       "condition": "C3",
       "seed": "lesson_15_002",
-      "text": "Triangle PQR has side lengths PQ = 7, QR = 24, and PR = 25. Using only these measurements,\ndetermine whether triangle PQR is a right triangle, and explain your reasoning."
+      "text": "Triangle PQR has side lengths PQ = 7, QR = 24, and PR = 25. Using only these measurements,\ndetermine whether triangle PQR is a right triangle, and explain your reasoning.",
+      "lesson_id": "lesson_15",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": null,
+        "title": "The Converse of the Pythagorean Theorem",
+        "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
+        "learning_goals": [
+          "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
+          "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
+        "practice_url": "",
+        "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
+        "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+      }
     },
     {
       "item_id": "main_090",
       "condition": "C3",
       "seed": "lesson_16_003",
-      "text": "A surveyor is mapping two similar right triangles formed by sight lines across a ravine. Triangle\nJKL has a right angle at K, with sides JK = 8 and KL = 6. Triangle MNO is similar to triangle JKL by\nAA similarity, with the angle at O matching the angle at L. The surveyor knows that one side of\ntriangle MNO measures MN = 12.\nUsing the proportional relationships between the similar triangles, find the length of side NO in\ntriangle MNO."
+      "text": "A surveyor is mapping two similar right triangles formed by sight lines across a ravine. Triangle\nJKL has a right angle at K, with sides JK = 8 and KL = 6. Triangle MNO is similar to triangle JKL by\nAA similarity, with the angle at O matching the angle at L. The surveyor knows that one side of\ntriangle MNO measures MN = 12.\nUsing the proportional relationships between the similar triangles, find the length of side NO in\ntriangle MNO.",
+      "lesson_id": "lesson_16",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 15,
+        "title": "Finding All the Unknown Values in Triangles",
+        "student_facing_goal": "Let’s find all the unknown values in right triangles.",
+        "learning_goals": [
+          "Use similarity, proportionality, and the Pythagorean Theorem to solve problems involving right triangles (using words and other representations)."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/15/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/15/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 15: Finding All the Unknown Values in Triangles",
+        "note": ""
+      }
     }
   ]
 }

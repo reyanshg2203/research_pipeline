@@ -81,6 +81,17 @@ MINUTES_PER_SET = "about 30 minutes"
 
 
 # ------------------------------------------------------------------ data
+# Styling for the lesson panel only. Kept out of app_calibration.CSS, which the
+# calibration app also imports and which must stay identical across both.
+EXTRA_CSS = """
+<style>
+.lesson-label { font-size: .80rem; font-weight: 600; letter-spacing: .01em;
+                color: #3b5bdb; margin: .9rem 0 .15rem 0; }
+.lesson-goal  { font-size: .92rem; font-style: italic; color: #444;
+                margin: 0 0 .5rem 0; }
+</style>
+"""
+
 def load_set(set_no: int) -> tuple[str, list[dict]]:
     """
     Load one set's problems.
@@ -88,12 +99,18 @@ def load_set(set_no: int) -> tuple[str, list[dict]]:
     Returns (lesson_context, problems). `condition` and `seed` are stripped
     here and never reach the browser — the study is blind, and a rater who
     views source must not be able to tell which pipeline produced an item.
+
+    The lesson IS sent: raters need the specific IM lesson to judge Lesson
+    Alignment against. It says nothing about which pipeline made the item —
+    every condition draws on the same ten lessons.
     """
     path = SURVEY_DATA / f"main_set{set_no}.json"
     if not path.is_file():
         return "", []
     data = json.loads(path.read_text(encoding="utf-8"))
-    probs = [{"item_id": p["item_id"], "text": p["text"]} for p in data["problems"]]
+    probs = [{"item_id": p["item_id"], "text": p["text"],
+               "lesson_id": p.get("lesson_id", ""), "lesson": p.get("lesson", {})}
+              for p in data["problems"]]
     return data.get("lesson_context", ""), probs
 
 
@@ -155,6 +172,34 @@ def submit(pid: str, ratings: dict, set_no: int) -> None:
 
 
 # ------------------------------------------------------------------ screens
+def lesson_panel(item: dict) -> None:
+    """
+    The specific IM lesson this problem targets, with a link to the free
+    Kendall Hunt edition.
+
+    Lesson Alignment is rated against THIS lesson's objectives, not against the
+    unit in general, so the rater has to be able to open it. The objectives are
+    shown inline as well as linked: they are the text the problem was written
+    against, and a rater who does not click still sees what they are judging.
+    """
+    L = item.get("lesson") or {}
+    if not L:
+        return
+    st.markdown(f"<div class='lesson-label'>{L.get('label','')}</div>",
+                unsafe_allow_html=True)
+    goal = L.get("student_facing_goal", "")
+    if goal:
+        st.markdown(f"<div class='lesson-goal'>{goal}</div>", unsafe_allow_html=True)
+    with st.expander("Lesson objectives — rate Lesson Alignment against these"):
+        for g in L.get("learning_goals", []):
+            st.markdown(f"- {g}")
+        if L.get("note"):
+            st.caption(L["note"])
+    if L.get("url"):
+        st.link_button("Open this lesson on Illustrative Mathematics ↗", L["url"],
+                       use_container_width=True)
+
+
 def completion_screen(set_no: int) -> None:
     code = completion_code(set_no)
     st.success("Your ratings have been submitted. Thank you.")
@@ -266,12 +311,13 @@ def main() -> None:
     answered = sum(1 for v in ratings.values() if len(v) == len(RUBRIC))
     sidebar(context, answered, total)
 
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS + EXTRA_CSS, unsafe_allow_html=True)
     st.progress(idx / total)
     st.markdown(f"<div class='counter'>Problem {idx+1} of {total}</div>",
                 unsafe_allow_html=True)
     st.markdown(f"<div class='problem-card'>{item['text']}</div>",
                 unsafe_allow_html=True)
+    lesson_panel(item)
 
     current = ratings.get(item["item_id"], {})
     for field, label, weight, blurb in RUBRIC:
