@@ -1,5 +1,5 @@
 """
-Rater calibration survey — 10 problems, used to establish inter-rater reliability
+Rater calibration survey: 10 problems, used to establish inter-rater reliability
 and to surface rubric disagreements BEFORE the main 90-problem study.
 
 Completely separate from app.py: its own problem file and its own response folder.
@@ -145,7 +145,7 @@ def sidebar(context: str, answered: int, total: int) -> None:
                         unsafe_allow_html=True)
             st.caption(blurb)
             for s in (4, 3, 2, 1, 0):
-                st.markdown(f"<div class='anchor-line'><b>{s}</b> — {ANCHORS[field][s]}</div>",
+                st.markdown(f"<div class='anchor-line'><b>{s}</b>: {ANCHORS[field][s]}</div>",
                             unsafe_allow_html=True)
             st.write("")
         st.divider()
@@ -166,7 +166,7 @@ def main() -> None:
     st.session_state.setdefault("ratings", {})
 
     if st.session_state.step == "done":
-        st.success("Calibration submitted. Thank you — we'll review these together "
+        st.success("Calibration submitted. Thank you. We'll review these together "
                    "before the main study.")
         return
 
@@ -174,11 +174,11 @@ def main() -> None:
         st.title("Rater Calibration")
         st.write(
             f"This is a short **{total}-problem** warm-up before the main study. "
-            "Its purpose is to check that we're all reading the rubric the same way — "
+            "Its purpose is to check that we're all reading the rubric the same way. "
             "not to test you. Some of these problems have deliberate flaws; others are fine."
         )
         st.info("Please score independently and **do not discuss with the other raters** "
-                "until we meet. Disagreement here is useful — it tells us where the "
+                "until we meet. Disagreement here is useful. It tells us where the "
                 "rubric needs sharpening.")
         st.markdown(DIRECTIONS_MD)
         st.markdown(context)

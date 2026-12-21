@@ -1,5 +1,5 @@
 """
-app_main_prolific.py — Prolific-facing app for the 90-problem main study.
+app_main_prolific.py: Prolific-facing app for the 90-problem main study.
 
 Runs the main study in six independent sets of ~15 problems. ONE deployment
 serves all six: the set is chosen by a `set` URL parameter, so each Prolific
@@ -16,7 +16,7 @@ completion codes. One set can be topped up with extra raters, or published
 later, without touching the others.
 
 The rubric, anchors, styling and sidebar are imported from app_calibration.py
-so the main study and the calibration study CANNOT drift out of sync — raters'
+so the main study and the calibration study CANNOT drift out of sync. Raters'
 calibration scores are what links severity across sets, which only holds if
 both cohorts saw an identical instrument.
 
@@ -48,14 +48,15 @@ DIRECTIONS_MD = """
   to it for every problem.
 - Score each problem on all three dimensions: **Geometric Accuracy**, **Lesson
   Alignment**, and **Linguistic Clarity**.
-- **Lesson Alignment is judged against one specific lesson, named under each
-  problem.** Every problem was written for a particular Illustrative Mathematics
-  lesson. Under the problem you will find that lesson's title, its goal, its
-  objectives, and a button that opens it. Open the lesson, read what it is
-  trying to teach, and rate how well the problem targets *that* — not geometry
-  in general, and not what you would have written.
-- Different problems target different lessons, so check the lesson each time
-  rather than assuming it carried over from the previous problem.
+- **Lesson Alignment is about one specific lesson, named under each problem.**
+  Every problem was written for a particular Illustrative Mathematics lesson.
+  You will find its title, its goal, its objectives, and a button to open it
+  right below the problem. Open it, see what that lesson is teaching, and rate
+  how well the problem fits it. Not geometry in general, and not how you would
+  have written the problem.
+- **The lesson changes from one problem to the next.** Please check it every
+  time, even when two problems look alike. A problem that fits its own lesson
+  well can look badly aligned if you are still thinking of the last one.
 """
 
 SCOPE = "main_prolific"
@@ -64,7 +65,7 @@ N_SETS = 6
 
 # ------------------------------------------------------------------ CONFIG
 # One completion code per Prolific study. Prolific gives you the code (and a
-# matching completion URL) in the study's "How to record completion" step —
+# matching completion URL) in the study's "How to record completion" step,
 # create one study per set and paste its code here before publishing that set.
 # A set with no code configured refuses to start, rather than stranding a
 # participant at the end with nothing to submit.
@@ -120,11 +121,11 @@ def load_set(set_no: int) -> tuple[str, list[dict]]:
     Load one set's problems.
 
     Returns (lesson_context, problems). `condition` and `seed` are stripped
-    here and never reach the browser — the study is blind, and a rater who
+    here and never reach the browser. The study is blind, and a rater who
     views source must not be able to tell which pipeline produced an item.
 
     The lesson IS sent: raters need the specific IM lesson to judge Lesson
-    Alignment against. It says nothing about which pipeline made the item —
+    Alignment against. It says nothing about which pipeline made the item:
     every condition draws on the same ten lessons.
     """
     path = SURVEY_DATA / f"main_set{set_no}.json"
@@ -218,7 +219,7 @@ def lesson_panel(item: dict) -> None:
     # the explanation hidden behind a click most people will not make.
     if L.get("note"):
         st.caption(L["note"])
-    with st.expander("Lesson objectives — rate Lesson Alignment against these"):
+    with st.expander("Lesson objectives: rate Lesson Alignment against these"):
         for g in L.get("learning_goals", []):
             st.markdown(f"- {g}")
     if L.get("url"):
@@ -386,7 +387,7 @@ def main() -> None:
         if idx == total - 1 and not complete:
             st.caption(f"Rate all {total} problems on all three dimensions to submit.")
 
-    # Persist only when the rater moves between problems, not on every rerun —
+    # Persist only when the rater moves between problems, not on every rerun,
     # otherwise each radio click writes to Sheets and blows the API quota.
     if prev_click:
         save_draft(pid, ratings, idx - 1, total)
