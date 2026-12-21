@@ -252,18 +252,61 @@ def submit_response(scope: str, email: str, name: str, ratings: dict,
     df.to_csv(csv, index=False)
 
 
-def has_submitted(scope: str, email: str) -> bool:
+def has_submitted(scope: str, email: str,
+                  meta_match: tuple[str, str] | None = None) -> bool:
+    """
+    Has this person already submitted?
+
+    With `meta_match=(column, value)` the question narrows to "already submitted
+    FOR THIS value" - the main study passes ("set", "3"), because one rater works
+    through several sets and must be blocked only from redoing a set they have
+    finished. Without it, any row for this person counts, which is what the
+    single-sitting calibration studies want.
+
+    A tab that exists but lacks the named column is a misconfigured sheet, and
+    guessing either way is worse than saying so: matching on the person alone
+    would lock a rater out of every later set, and ignoring the column would let
+    them submit the same set twice. So it raises, and the app turns that into a
+    visible "not ready" screen before anyone starts rating.
+    """
+    key = email.strip().lower()
     if _backend() == "sheets":
         ws = _tab(scope, "responses")
-        return any(r and r[0].strip().lower() == email.strip().lower()
-                   for r in _retry(ws.get_all_values)[1:])
+        rows = _retry(ws.get_all_values)
+        if not rows:
+            return False
+        idx = None
+        if meta_match:
+            header = [h.strip().lower() for h in rows[0]]
+            col = meta_match[0].strip().lower()
+            if col not in header:
+                raise RuntimeError(
+                    f"The {TABS[scope]['responses']!r} tab has no {meta_match[0]!r} "
+                    f"column. Add it to the header row.")
+            idx = header.index(col)
+        for r in rows[1:]:
+            if not r or r[0].strip().lower() != key:
+                continue
+            if idx is None:
+                return True
+            if len(r) > idx and str(r[idx]).strip() == str(meta_match[1]).strip():
+                return True
+        return False
+
     csv = LOCAL_DIR[scope] / ("calibration_responses.csv" if scope == "cal"
                               else "responses.csv")
     if not csv.is_file():
         return False
     import pandas as pd
     df = pd.read_csv(csv)
-    return email.strip().lower() in df["evaluator_email"].str.lower().values
+    hit = df["evaluator_email"].astype(str).str.strip().str.lower() == key
+    if meta_match:
+        col = meta_match[0]
+        if col not in df.columns:
+            raise RuntimeError(
+                f"{csv.name} has no {col!r} column. Add it to the header row.")
+        hit &= df[col].astype(str).str.strip() == str(meta_match[1]).strip()
+    return bool(hit.any())
 
 
 def log_consent(scope: str, pid: str, agreed: bool,

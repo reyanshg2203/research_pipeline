@@ -323,8 +323,18 @@ def main() -> None:
         pid = intro_screen(set_no, total)
         if pid:
             st.session_state["pid"] = pid
-            # already finished? recover the completion screen rather than re-running
-            if storage.has_submitted(SCOPE, pid):
+            # Already finished THIS set? Recover the completion screen rather than
+            # re-running it. Scoped to the set on purpose: one rater works through
+            # several sets, and must only be blocked from redoing a set they have
+            # already submitted. Whether a rater may take more than one set is a
+            # recruitment decision, enforced by Prolific's audience settings.
+            try:
+                done_already = storage.has_submitted(SCOPE, pid, ("set", str(set_no)))
+            except RuntimeError as e:
+                st.error("This study is not set up correctly yet.")
+                st.caption(str(e))
+                return
+            if done_already:
                 st.session_state.step = "done"
                 st.rerun()
             d = storage.load_draft(SCOPE, pid) or {}

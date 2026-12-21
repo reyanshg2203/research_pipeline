@@ -187,6 +187,70 @@ def test_resume_returns_to_the_unfinished_problem(env, coded):
         "did not resume at the first unanswered problem"
 
 
+def test_one_rater_can_work_through_several_sets(env, coded):
+    """
+    The same 3-4 calibrated raters take every set, so finishing set 1 must not
+    lock a rater out of set 2. Dedupe is per (rater, set), not per rater.
+    """
+    def _finish(set_no, pid):
+        at = _begin(_boot(set_no, pid))
+        _, probs = app.load_set(set_no)
+        for n in range(len(probs)):
+            _score(at, (3, 3, 3))
+            at = _click(at, "Next" if n < len(probs) - 1 else "Submit ratings")
+        assert not at.exception, f"set {set_no} raised for {pid}"
+        return at
+
+    _finish(1, "rater_a")
+    assert storage.has_submitted(SCOPE, "rater_a", ("set", "1"))
+    assert not storage.has_submitted(SCOPE, "rater_a", ("set", "2"))
+
+    # same rater, next set: must be served the survey, not the completion screen
+    at2 = _begin(_boot(2, "rater_a"))
+    assert not at2.exception
+    assert at2.radio, "a rater who finished set 1 was locked out of set 2"
+    _finish(2, "rater_a")
+
+    import pandas as pd
+    df = pd.read_csv(storage.LOCAL_DIR[SCOPE] / "responses.csv")
+    mine = df[df["evaluator_email"] == "rater_a"]
+    assert set(mine["set"]) == {1, 2}
+    assert len(mine) == len(app.load_set(1)[1]) + len(app.load_set(2)[1])
+
+
+def test_rater_cannot_redo_a_set_they_finished(env, coded):
+    """The other half: blocked from the set they already submitted."""
+    at = _begin(_boot(3, "rater_b"))
+    _, probs = app.load_set(3)
+    for n in range(len(probs)):
+        _score(at, (2, 2, 2))
+        at = _click(at, "Next" if n < len(probs) - 1 else "Submit ratings")
+    assert not at.exception
+    again = _begin(_boot(3, "rater_b"))
+    assert not again.exception
+    assert not again.radio, "a rater was served a set they had already submitted"
+    assert any("TESTCODE3" in c.value for c in again.code)
+
+
+def test_missing_set_column_is_reported_not_guessed(env, coded, monkeypatch):
+    """
+    A responses tab without a `set` column is misconfigured. Guessing either way
+    is worse than saying so, so the app shows a visible error instead.
+    """
+    import pandas as pd
+    d = storage.LOCAL_DIR[SCOPE]
+    d.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([{"evaluator_email": "rater_c", "evaluator_name": "rater_c",
+                   "item_id": "main_007", "geometric_accuracy": 4,
+                   "lesson_alignment": 4, "linguistic_clarity": 4,
+                   "submitted_at": "2026-01-01T00:00:00"}]).to_csv(
+        d / "responses.csv", index=False)
+    at = _begin(_boot(1, "rater_c"))
+    assert not at.exception, "a misconfigured sheet crashed instead of reporting"
+    assert at.error
+    assert not at.radio
+
+
 def test_finished_participant_sees_completion_code_not_the_survey(env, coded):
     at = _begin(_boot(3, "t05"))
     _, probs = app.load_set(3)
