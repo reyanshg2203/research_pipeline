@@ -8,3 +8,9 @@ pipelines/survey_responses/
 .env
 *credentials*.json
 pipelines/survey_data/survey_key.json
+
+# Locally-collected rater data (SURVEY_STORAGE=local). Real responses live in
+# Google Sheets; these dirs are test/dev output and may hold participant IDs.
+pipelines/main_prolific_responses/
+pipelines/calibration_prolific_responses/
+pipelines/calibration_prolific_r2_responses/

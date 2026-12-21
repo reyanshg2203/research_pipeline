@@ -1,0 +1,193 @@
+"""
+Dry-run tests for the main-study Prolific app (app_main_prolific.py).
+
+Covers the things that would cost real money or real data if they broke:
+  * the six sets partition the item pool exactly once, with item 75 held out
+  * condition / seed never reach the browser (the study is blind)
+  * a link with a missing or out-of-range ?set= serves NO problems
+  * a set with no completion code configured refuses to start
+  * a full 15-problem session writes one response row per item and clears its draft
+  * a part-finished session resumes where the rater left off
+
+Run:  python3 -m pytest pipelines/test_main_study_flow.py -q
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import storage  # noqa: E402
+import app_main_prolific as app  # noqa: E402
+
+APP = str(Path(__file__).resolve().parent / "app_main_prolific.py")
+SCOPE = app.SCOPE
+SURVEY_DATA = Path(__file__).resolve().parent / "survey_data"
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    """Local-file storage in a temp dir, so nothing touches Sheets or the repo."""
+    monkeypatch.setenv("SURVEY_STORAGE", "local")
+    monkeypatch.setitem(storage.LOCAL_DIR, SCOPE, tmp_path / "main_prolific_responses")
+    return tmp_path
+
+
+@pytest.fixture
+def coded(monkeypatch):
+    """
+    Give every set a completion code, as a published study would have.
+
+    Set via env, not by patching the module: AppTest re-executes the script as a
+    fresh module, so a patch on the already-imported app object would be lost.
+    """
+    for i in range(1, app.N_SETS + 1):
+        monkeypatch.setenv(f"MAIN_COMPLETION_CODE_{i}", f"TESTCODE{i}")
+
+
+def _boot(set_no: int, pid: str) -> AppTest:
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.query_params["set"] = str(set_no)
+    at.query_params["PROLIFIC_PID"] = pid
+    at.run()
+    return at
+
+
+def _btn(at: AppTest, label: str):
+    """The button whose label starts with `label`. Buttons here carry no key, so
+    they must be located positionally, not via at.button(key=...)."""
+    for b in at.button:
+        if b.label.startswith(label):
+            return b
+    raise AssertionError(f"no button starting with {label!r}; "
+                         f"found {[b.label for b in at.button]}")
+
+
+def _begin(at: AppTest) -> AppTest:
+    _btn(at, "Begin").click().run()
+    return at
+
+
+def _score(at: AppTest, scores: tuple[int, int, int]) -> None:
+    for radio, val in zip(at.radio, scores):
+        radio.set_value(val).run()
+
+
+def _click(at: AppTest, label: str) -> AppTest:
+    _btn(at, label).click().run()
+    return at
+
+
+# --------------------------------------------------------------- the partition
+def test_six_sets_partition_the_pool_exactly_once():
+    seen: list[str] = []
+    for i in range(1, app.N_SETS + 1):
+        data = json.loads((SURVEY_DATA / f"main_set{i}.json").read_text(encoding="utf-8"))
+        seen += [p["item_id"] for p in data["problems"]]
+    assert len(seen) == 89, f"expected 89 ratable items, got {len(seen)}"
+    assert len(set(seen)) == 89, "an item appears in more than one set"
+    expected = {f"main_{n:03d}" for n in range(1, 91)} - {"main_075"}
+    assert set(seen) == expected, "sets do not cover items 1-90 (minus 75) exactly"
+
+
+def test_every_set_is_condition_balanced():
+    for i in range(1, app.N_SETS + 1):
+        data = json.loads((SURVEY_DATA / f"main_set{i}.json").read_text(encoding="utf-8"))
+        mix: dict[str, int] = {}
+        for p in data["problems"]:
+            mix[p["condition"]] = mix.get(p["condition"], 0) + 1
+        assert set(mix) == {"C1", "C2", "C3"}, f"set {i} is missing a condition: {mix}"
+        assert max(mix.values()) - min(mix.values()) <= 1, f"set {i} is unbalanced: {mix}"
+
+
+def test_loader_strips_researcher_keys():
+    """condition and seed must not reach the browser — the study is blind."""
+    for i in range(1, app.N_SETS + 1):
+        _, probs = app.load_set(i)
+        assert probs, f"set {i} loaded empty"
+        for p in probs:
+            assert set(p) == {"item_id", "text"}, f"set {i} leaks {set(p) - {'item_id','text'}}"
+
+
+# --------------------------------------------------------------- hard stops
+@pytest.mark.parametrize("bad", ["", "0", "7", "abc", "-1"])
+def test_bad_set_param_serves_no_problems(env, coded, bad):
+    at = AppTest.from_file(APP, default_timeout=30)
+    at.query_params["set"] = bad
+    at.query_params["PROLIFIC_PID"] = "t01"
+    at.run()
+    assert not at.exception
+    assert at.error, f"set={bad!r} should be refused"
+    assert not at.radio, f"set={bad!r} served rating controls anyway"
+
+
+def test_set_without_completion_code_refuses_to_start(env, monkeypatch):
+    for i in range(1, app.N_SETS + 1):
+        monkeypatch.delenv(f"MAIN_COMPLETION_CODE_{i}", raising=False)
+    at = _boot(1, "t02")
+    assert not at.exception
+    assert at.error
+    assert not at.radio
+
+
+# --------------------------------------------------------------- full session
+def test_full_session_writes_one_row_per_item(env, coded):
+    at = _begin(_boot(1, "t03"))
+    _, probs = app.load_set(1)
+    total = len(probs)
+    for n in range(total):
+        assert not at.exception
+        _score(at, (4, 3, 2))
+        at = _click(at, "Next" if n < total - 1 else "Submit ratings")
+    assert not at.exception
+    assert storage.has_submitted(SCOPE, "t03")
+    assert storage.load_draft(SCOPE, "t03") in (None, {}), "draft survived submission"
+
+    import pandas as pd
+    df = pd.read_csv(storage.LOCAL_DIR[SCOPE] / "responses.csv")
+    assert len(df) == total, f"expected {total} rows, got {len(df)}"
+    assert set(df["item_id"]) == {p["item_id"] for p in probs}
+    assert set(df["geometric_accuracy"]) == {4}
+    assert set(df["lesson_alignment"]) == {3}
+    assert set(df["linguistic_clarity"]) == {2}
+
+
+def test_resume_returns_to_the_unfinished_problem(env, coded):
+    at = _begin(_boot(2, "t04"))
+    for _ in range(3):
+        _score(at, (4, 4, 4))
+        at = _click(at, "Next")
+    assert not at.exception
+    # same participant comes back on the same link
+    at2 = _begin(_boot(2, "t04"))
+    assert not at2.exception
+    assert "Problem 4 of" in " ".join(m.value for m in at2.markdown), \
+        "did not resume at the first unanswered problem"
+
+
+def test_finished_participant_sees_completion_code_not_the_survey(env, coded):
+    at = _begin(_boot(3, "t05"))
+    _, probs = app.load_set(3)
+    for n in range(len(probs)):
+        _score(at, (2, 2, 2))
+        at = _click(at, "Next" if n < len(probs) - 1 else "Submit ratings")
+    assert not at.exception
+    at2 = _begin(_boot(3, "t05"))
+    assert not at2.exception
+    assert not at2.radio, "a finished participant was served the survey again"
+    assert any("TESTCODE3" in c.value for c in at2.code)
+
+
+def test_each_set_boots_and_serves_its_own_items(env, coded):
+    for i in range(1, app.N_SETS + 1):
+        at = _begin(_boot(i, f"boot{i}"))
+        assert not at.exception, f"set {i} raised"
+        assert len(at.radio) == len(app.RUBRIC), f"set {i} did not render the rubric"
+        _, probs = app.load_set(i)
+        assert probs[0]["text"][:40] in " ".join(m.value for m in at.markdown), \
+            f"set {i} did not serve its own first problem"

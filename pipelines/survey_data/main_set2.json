@@ -1,0 +1,97 @@
+{
+  "_README": "Main study set 2 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "set": 2,
+  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "problems": [
+    {
+      "item_id": "main_015",
+      "condition": "C1",
+      "seed": "lesson_08_003",
+      "text": "Let quadrilateral ABCD be a 4-sided figure with AB = 4, BC = 6, CD = 4, DA = 6, where ∠A = 90°,\n∠B = 90°, ∠C = 90°, ∠D = 90°. Let quadrilateral PQRS be a 4-sided figure with PQ = 6, QR = 9, RS =\n6, SP = 9, where ∠P = 90°, ∠Q = 90°, ∠R = 90°, ∠S = 90°. Triangle ABCD is similar to triangle PQRS\nby SAS similarity with scale factor 1.5 (congruent angle pairs: A ≅ P). Find the length of BC in ABCD."
+    },
+    {
+      "item_id": "main_020",
+      "condition": "C1",
+      "seed": "lesson_10_002",
+      "text": "Let triangle MNO be a triangle with sides MN = 10, NO = 14, where ∠N = 48°. Let triangle RST be\na triangle with sides RS = 15, ST = 21, where ∠S = 48°. Triangle MNO is similar to triangle RST by\nSAS similarity with scale factor 1.5 (congruent angle pairs: N ≅ S). Find the measure of ∠T in RST."
+    },
+    {
+      "item_id": "main_021",
+      "condition": "C1",
+      "seed": "lesson_10_003",
+      "text": "Let triangle JKL be a triangle with sides JK = 8, KL = 10, JL = 12, where ∠L = 42°. Let triangle\nDEF be a triangle with sides DE = 12, EF = 15, DF = 18. Triangle JKL is similar to triangle DEF by\nSSS similarity with scale factor 1.5 (congruent angle pairs: J ≅ D, K ≅ E, L ≅ F). Find the measure of\n∠F in DEF."
+    },
+    {
+      "item_id": "main_027",
+      "condition": "C1",
+      "seed": "lesson_15_003",
+      "text": "Let triangle XYZ be a triangle with sides XY = 6, YZ = 8. The interior angles of triangle XYZ (∠X,\n∠Y, ∠Z) sum to 180°. Find the length of XZ in XYZ."
+    },
+    {
+      "item_id": "main_030",
+      "condition": "C1",
+      "seed": "lesson_16_003",
+      "text": "Let triangle JKL be a right triangle with sides JK = 8, KL = 6. Let triangle MNO be a right triangle\nwith sides MN = 12. The interior angles of triangle JKL (∠J, ∠K, ∠L) sum to 180°. The interior angles\nof triangle MNO (∠M, ∠N, ∠O) sum to 180°. Angles L, O are congruent. Triangle JKL is similar to\ntriangle MNO by AA similarity (congruent angle pairs: L ≅ O). Find the length of NO in MNO."
+    },
+    {
+      "item_id": "main_041",
+      "condition": "C2",
+      "seed": "lesson_06_002",
+      "text": "A quilter is designing two similar quilt panels. The smaller panel is quadrilateral PQRS with sides\nPQ = 4 cm, QR = 6 cm, RS = 8 cm, and SP = 5 cm. The larger panel is quadrilateral WXYZ with sides\nWX = 6 cm, XY = 9 cm, and ZW = 7.5 cm. The quadrilaterals are similar, and all pairs of\ncorresponding angles are congruent.\n(a) What is the scale factor of the dilation that takes quadrilateral PQRS onto quadrilateral WXYZ?\n(b) Find the length of side YZ in quadrilateral WXYZ.\n(c) Describe a sequence of rigid motions and a dilation that could take quadrilateral PQRS onto\nquadrilateral WXYZ. Be sure to specify the scale factor you use in your dilation."
+    },
+    {
+      "item_id": "main_045",
+      "condition": "C2",
+      "seed": "lesson_08_003",
+      "text": "A graphic designer is comparing two rectangular picture frames for a client project.\nFrame A measures 4 inches wide and 6 inches tall. Frame B measures 6 inches wide and 9 inches\ntall.\nThe designer believes that because both frames are rectangles, they must be similar to each other.\nHowever, before ordering Frame B, she wants to verify this claim by checking whether the rectangles\nare truly similar using the definition of similarity: a figure is similar to another if there exists a\nsequence of rigid motions (translations, rotations, and/or reflections) followed by exactly one dilation\nthat takes the first figure onto the second.\nAre Frame A and Frame B similar? Justify your answer by explaining whether a sequence of rigid\nmotions and a single dilation can map Frame A onto Frame B. If they are similar, state the required\nscale factor. If they are not similar, explain why no single dilation can work."
+    },
+    {
+      "item_id": "main_054",
+      "condition": "C2",
+      "seed": "lesson_14_003",
+      "text": "A carpenter is building a roof truss support with a diagonal beam from one corner to another. The\nbeam forms the hypotenuse of a right triangle with legs measuring 9 feet and 12 feet. The hypotenuse\nis 15 feet long.\nThe carpenter needs to install a vertical brace from the right-angle corner perpendicular to the\ndiagonal beam, dividing the beam into two segments.\nLet's call the right triangle PQR, where: - The two legs are PQ = 9 feet and QR = 12 feet - The\nhypotenuse is PR = 15 feet - A perpendicular brace from the right angle at Q meets the hypotenuse\nPR at point S - This creates segments PS and SR on the hypotenuse\nUsing the similar-triangle relationships from the lesson—specifically, that a² = xc and b² = yc, where a\nand b are the legs, c is the hypotenuse, and x and y are the segments of the hypotenuse—find the\nlength of the brace QS.\n(Hint: Start by finding PS and SR using the similar-triangle proportions, then determine QS.)"
+    },
+    {
+      "item_id": "main_056",
+      "condition": "C2",
+      "seed": "lesson_15_002",
+      "text": "A carpenter is building shelves and needs to check whether the corner is truly square (forms a\n90° angle). She measures three pieces that will form a triangle: two support braces measure 7 inches\nand 24 inches, and a diagonal brace measures 25 inches.\n(a) Is the corner a true right angle? Use the converse of the Pythagorean Theorem to determine\nwhether the triangle formed by these three measurements is a right triangle.\n\n(b) Suppose the carpenter remeasures the diagonal and finds it is actually 26 inches instead of 25\ninches. Without recalculating everything, would this new triangle with sides 7, 24, and 26 inches be\nacute, right, or obtuse? Explain your reasoning by comparing c² to a² + b²."
+    },
+    {
+      "item_id": "main_060",
+      "condition": "C2",
+      "seed": "lesson_16_003",
+      "text": "Two triangular ramp designs for a skateboard park are being compared. Both ramps are right\ntriangles.\nThe first ramp, represented by triangle JKL, has a right angle at K. The horizontal leg JK measures 8\nmeters, and the hypotenuse JL measures 10 meters.\n\nThe second ramp, represented by triangle MNO, is similar to the first ramp. It has a right angle at N,\nand the horizontal leg MN measures 12 meters.\nThe triangles are similar with the correspondence J ↔ M, K ↔ N, and L ↔ O.\nWhat is the length of the vertical leg NO of the second ramp?"
+    },
+    {
+      "item_id": "main_062",
+      "condition": "C3",
+      "seed": "lesson_01_002",
+      "text": "A designer is creating a scaled drawing of a logo. She starts with an original segment EF and\ndilates it from a fixed center point O using a scale factor of 2.5, producing the enlarged segment GH.\nThe dilated segment GH measures 15 units.\nWhat was the length of the original segment EF?"
+    },
+    {
+      "item_id": "main_065",
+      "condition": "C3",
+      "seed": "lesson_03_002",
+      "text": "A designer is creating a scaled blueprint of a rectangular floor plan. The original floor plan ABCD\nhas sides measuring AB = 5 meters, BC = 7 meters, CD = 6 meters, and DA = 8 meters. To fit the\ndesign on a smaller sheet of paper, she dilates the entire floor plan from a fixed reference point O\n\nusing a scale factor of 0.5, creating the reduced blueprint A'B'C'D'.\nWhen she measures the corresponding side B'C' on the blueprint, what length should she find?"
+    },
+    {
+      "item_id": "main_073",
+      "condition": "C3",
+      "seed": "lesson_08_001",
+      "text": "A designer is comparing two equilateral triangle templates for a craft project. The first template,\ntriangle ABC, has all sides measuring 8 units, with each angle measuring 60°. The second template,\ntriangle DEF, has all sides measuring 12 units, with each angle also measuring 60°.\nThe designer notices that triangle DEF is a scaled-up version of triangle ABC—specifically, a dilation\nwith scale factor 1.5. This means triangle ABC is similar to triangle DEF by the Side-Side-Side\nSimilarity Theorem.\n\nSince the designer knows that corresponding sides of similar triangles are proportional with the same\nscale factor, and she can see that DE = 12 and the scale factor from ABC to DEF is 1.5, what is the\nlength of side AB in the original template triangle ABC?"
+    },
+    {
+      "item_id": "main_080",
+      "condition": "C3",
+      "seed": "lesson_10_002",
+      "text": "A designer is comparing two triangular components for a mechanical system. The first triangle\nMNO has sides MN = 10 and NO = 14, with an angle of 48° at vertex N. The second triangle RST has\nsides RS = 15 and ST = 21, with an angle of 48° at vertex S.\nThe designer notices that the two triangles are similar by the Side-Angle-Side Similarity Theorem,\nwith a scale factor of 1.5 (the angle at N is congruent to the angle at S).\nSince the triangles are similar with this correspondence, what is the measure of angle T in triangle\nRST?"
+    },
+    {
+      "item_id": "main_082",
+      "condition": "C3",
+      "seed": "lesson_14_001",
+      "text": "Let triangle ABC be a right triangle with sides AB = 13, BC = 5. Find the length of AC in ABC."
+    }
+  ]
+}

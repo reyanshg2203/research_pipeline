@@ -1,0 +1,91 @@
+{
+  "_README": "Main study set 6 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "set": 6,
+  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "problems": [
+    {
+      "item_id": "main_002",
+      "condition": "C1",
+      "seed": "lesson_01_002",
+      "text": "Let segment EF be a segment. Let segment GH be a segment with length 15. EF is dilated to form\nGH with scale factor 2.5, centered at point O. Find the length of EF."
+    },
+    {
+      "item_id": "main_006",
+      "condition": "C1",
+      "seed": "lesson_03_003",
+      "text": "Let triangle PQR be a triangle. Let triangle P'Q'R' be a triangle. PQR is dilated to form P'Q'R' with\nscale factor unknown, centered at point C. Find the length of P'Q' in P'Q'R'."
+    },
+    {
+      "item_id": "main_009",
+      "condition": "C1",
+      "seed": "lesson_05_003",
+      "text": "Let triangle DEF be a triangle with sides EF = 20. Let triangle GHI be a triangle with sides GH = 7,\nHI = 10, GI = 8. Let segment GH be a midsegment segment. Let segment HI be a midsegment\nsegment. Let segment GI be a midsegment segment. Let point G be a point on DE. Let point H be a\npoint on EF. Let point I be a point on DF. DEF is dilated to form GHI with scale factor 0.5, centered at\npoint E. Segment GH is parallel to DF. Segment HI is parallel to DE. Segment GI is parallel to EF.\nFind the length of DE in DEF."
+    },
+    {
+      "item_id": "main_025",
+      "condition": "C1",
+      "seed": "lesson_15_001",
+      "text": "Let triangle ABC be a triangle with sides AB = 12, BC = 9. The interior angles of triangle ABC\n(∠A, ∠B, ∠C) sum to 180°. Find the length of AC in ABC."
+    },
+    {
+      "item_id": "main_028",
+      "condition": "C1",
+      "seed": "lesson_16_001",
+      "text": "Let triangle PQR be a right triangle with sides PQ = 9, QR = 12. Let triangle XYZ be a right\ntriangle with sides XY = 6. The interior angles of triangle PQR (∠P, ∠Q, ∠R) sum to 180°. The interior\nangles of triangle XYZ (∠X, ∠Y, ∠Z) sum to 180°. Angles Q, Y are congruent. Triangle PQR is similar\nto triangle XYZ by AA similarity (congruent angle pairs: Q ≅ Y). Find the length of YZ in XYZ."
+    },
+    {
+      "item_id": "main_032",
+      "condition": "C2",
+      "seed": "lesson_01_002",
+      "text": "A graphic designer is creating a projected image of a company logo. The designer places a\nprojector at point O and projects a small segment EF from the original logo onto a wall. The projector\nenlarges all distances from O by a scale factor of 2.5. The projected image segment GH on the wall\nmeasures 15 cm long.\nTo verify the setup, the designer measures the distance from the projector at O to point G (the image\nof E) and finds it to be 7.5 cm.\n(a) Find the length of the original segment EF.\n(b) Based on the definition of dilation, what is the distance from O to point E (the original location\nbefore enlargement)? Explain your reasoning in terms of how a dilation scales distances from the\ncenter."
+    },
+    {
+      "item_id": "main_037",
+      "condition": "C2",
+      "seed": "lesson_05_001",
+      "text": "A triangular garden has sides of length 14 meters, 16 meters, and 10 meters. The gardener\nmarks specific points on two sides of the garden such that these points divide those sides in the same\nratio. Specifically, the points divide the 14-meter side and the 16-meter side in the ratio 2:1 from one\nvertex. The gardener plans to connect these two points with a narrow walking path.\nIf the 10-meter side is opposite the vertex from which the divisions are measured, what is the length\nof the walking path segment connecting the two marked points? Explain why this segment is parallel\nto the 10-meter side."
+    },
+    {
+      "item_id": "main_046",
+      "condition": "C2",
+      "seed": "lesson_09_001",
+      "text": "Two triangular support brackets are being designed for a warehouse shelving system. The\nbrackets use the same angle measurements but are scaled to different sizes.\nThe smaller bracket, ABC, has side AB = 10 cm, side BC = 8 cm, angle A = 52°, and angle B = 68°.\n\nThe larger bracket, DEF, is a scaled version with side DE = 15 cm, angle D = 52°, and angle F = 60°.\nFirst, use the Triangle Angle Sum Theorem to find angle C in triangle ABC and angle E in triangle\nDEF.\nThen, determine whether the two triangles are similar using the Angle-Angle Triangle Similarity\nTheorem. If they are similar, find the length of side EF (round to the nearest tenth of a centimeter if\nnecessary).\nIf the triangles are not similar, explain why they cannot be similar."
+    },
+    {
+      "item_id": "main_052",
+      "condition": "C2",
+      "seed": "lesson_14_001",
+      "text": "A construction crew is building a roof truss for a storage building. The truss is shaped like a right\ntriangle with the peak at vertex A, where two rafters meet at a right angle. The horizontal tie beam at\nthe base is BC, which is 13 meters long. The two rafters measure AB = 5 meters and AC = 12 meters.\nA vertical support beam (altitude) AD is drawn from the right-angle peak A perpendicular down to the\ntie beam BC, meeting it at point D. This altitude divides the tie beam into two segments: BD = x\nmeters and DC = y meters.\nIn this configuration, the original large triangle ABC is similar to the two smaller triangles formed:\ntriangle ABD and triangle ACD. Use this similarity relationship to answer the following:\n(a) Write the proportion that relates corresponding sides of triangle ABC and triangle ABD. Use this\nproportion to derive the equation AB² = BD · BC. Show your work.\n(b) Similarly, write the proportion that relates corresponding sides of triangle ABC and triangle ACD.\nUse this proportion to derive the equation AC² = CD · BC. Show your work.\n(c) Using your derived equations from parts (a) and (b), compute the value of x (the length of BD) and\nthe value of y (the length of DC).\n(d) Finally, verify that the Pythagorean Theorem holds for this truss by showing that AB² + AC² = BC²\nusing your computed values of x and y. What equation does this concrete calculation illustrate from\nthe lesson's proof?"
+    },
+    {
+      "item_id": "main_057",
+      "condition": "C2",
+      "seed": "lesson_15_003",
+      "text": "A builder is framing a triangular roof support with two wooden beams. The two beams meet at\npoint Y, with their other endpoints at points X and Z. One beam from Y to X has a length of 6 feet, and\nthe other beam from Y to Z has a length of 8 feet. A third beam will connect points X and Z to\ncomplete the triangular frame.\nComplete the inequality to describe the possible lengths for the third beam:\n___ < x < ___"
+    },
+    {
+      "item_id": "main_066",
+      "condition": "C3",
+      "seed": "lesson_03_003",
+      "text": "A surveyor is mapping out a triangular plot of land PQR with sides PQ = 4 meters, QR = 5\nmeters, and RP = 6 meters. To create a scaled version of this map for a development proposal, she\ndilates the original triangle from a fixed reference point C using a scale factor of 2, producing the\nenlarged triangle P'Q'R'.\nWhen she prepares the proposal documents, she needs to know the length of side P'Q' on the\nenlarged map. What should that length be?"
+    },
+    {
+      "item_id": "main_067",
+      "condition": "C3",
+      "seed": "lesson_05_001",
+      "text": "A triangular plot of land ABC has sides measuring AB = 14 meters, BC = 16 meters, and AC = 10\nmeters. A surveyor marks three points—M on side AB, N on side BC, and P on side AC—such that\neach point is positioned exactly halfway along its respective side from vertex A. These three\nmidpoints form a smaller triangle MNP inside the original plot.\nBecause the surveyor placed each point at the midpoint of its side, the triangle MNP is actually a\ndilation of triangle ABC with a scale factor of 0.5, centered at point A. This means: - Segment MN is\nparallel to AC - Segment NP is parallel to AB - Segment MP is parallel to BC\nThe surveyor has already measured two sides of the smaller triangle: NP = 8 meters and MP = 5\nmeters.\nTo complete the survey, how long is the segment MN?"
+    },
+    {
+      "item_id": "main_076",
+      "condition": "C3",
+      "seed": "lesson_09_001",
+      "text": "A surveyor is examining two triangular plots of land. The first plot, triangle ABC, has a side AB =\n10 meters, with angle A measuring 52° and angle B measuring 68°. The second plot, triangle DEF,\nhas a side DE = 15 meters, with angle D measuring 52° and angle F measuring 60°.\nThe surveyor knows that the sum of all interior angles in any triangle equals 180°. She notices that\nangle A in the first plot matches angle D in the second plot (both 52°), and angle B in the first plot\nmatches angle E in the second plot. This means the two triangular plots are similar by the\nAngle-Angle Similarity Theorem, with a scale factor of 1.5 relating corresponding sides.\nTo complete her survey report, the surveyor needs to find the measure of angle E in triangle DEF.\nWhat is ∠E?"
+    },
+    {
+      "item_id": "main_079",
+      "condition": "C3",
+      "seed": "lesson_10_001",
+      "text": "A surveyor is comparing two triangular plots of land. The first plot, triangle PQR, has sides\nmeasuring PQ = 9 meters, QR = 12 meters, and PR = 15 meters. The surveyor discovers a second,\nsmaller plot, triangle XYZ, with two of its sides already measured: XY = 6 meters and YZ = 8 meters.\nBy checking the ratios of the corresponding sides, the surveyor confirms that triangle XYZ is similar to\ntriangle PQR using the Side-Side-Side Similarity Theorem, with a scale factor of 1.5 (meaning each\nside of PQR is 1.5 times the length of the corresponding side in XYZ).\nTo complete the survey records, what is the length of the third side, XZ, in triangle XYZ?"
+    }
+  ]
+}

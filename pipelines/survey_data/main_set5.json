@@ -1,0 +1,97 @@
+{
+  "_README": "Main study set 5 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "set": 5,
+  "lesson_context": "Dilations and similar triangles: scale factor, corresponding sides, AA / SSS / SAS similarity.",
+  "problems": [
+    {
+      "item_id": "main_008",
+      "condition": "C1",
+      "seed": "lesson_05_002",
+      "text": "Let triangle PQR be a triangle with sides PQ = 30. Let segment XY be a segment. Let segment PX\nbe a segment with length 12. Let segment PY be a segment with length 9. Let point X be a point on\nPQ. Let point Y be a point on PR. Segments PX and XQ and PY and YR are proportional with ratio\n0.6. By the triangle proportionality theorem, a line parallel to QR divides the other two sides\nproportionally into segments PX and PY. Find the length of XY."
+    },
+    {
+      "item_id": "main_016",
+      "condition": "C1",
+      "seed": "lesson_09_001",
+      "text": "Let triangle ABC be a triangle with sides AB = 10, where ∠A = 52°, ∠B = 68°. Let triangle DEF be\na triangle with sides DE = 15, where ∠D = 52°, ∠F = 60°. The interior angles of triangle ABC (∠A, ∠B,\n∠C) sum to 180°. The interior angles of triangle DEF (∠D, ∠E, ∠F) sum to 180°. Triangle ABC is\nsimilar to triangle DEF by AA similarity with scale factor 1.5 (congruent angle pairs: A ≅ D, B ≅ E).\nFind the measure of ∠E in DEF."
+    },
+    {
+      "item_id": "main_017",
+      "condition": "C1",
+      "seed": "lesson_09_002",
+      "text": "Let triangle PQR be a triangle with sides PQ = 12, QR = 9, where ∠P = 35°, ∠Q = 65°. Let triangle\nXYZ be a triangle with sides YZ = 18, where ∠Y = 80°, ∠Z = 35°. The interior angles of triangle PQR\n(∠P, ∠Q, ∠R) sum to 180°. The interior angles of triangle XYZ (∠X, ∠Y, ∠Z) sum to 180°. Find the\nmeasure of ∠X in XYZ."
+    },
+    {
+      "item_id": "main_022",
+      "condition": "C1",
+      "seed": "lesson_14_001",
+      "text": "Let triangle ABC be a right triangle with sides AB = 13, BC = 5. The interior angles of triangle\nABC (∠A, ∠B, ∠C) sum to 180°. Find the length of AC in ABC."
+    },
+    {
+      "item_id": "main_026",
+      "condition": "C1",
+      "seed": "lesson_15_002",
+      "text": "Let triangle PQR be a triangle with sides PQ = 7, QR = 24, PR = 25. The interior angles of\ntriangle PQR (∠P, ∠Q, ∠R) sum to 180°. Determine whether triangle PQR is a right triangle."
+    },
+    {
+      "item_id": "main_040",
+      "condition": "C2",
+      "seed": "lesson_06_001",
+      "text": "A carpentry workshop is designing two triangular roof trusses. The first truss, ABC, has sides AB\n= 6 feet, BC = 8 feet, and AC = 10 feet. The second truss, DEF, is designed to be similar to truss\nABC. On the workshop blueprint, truss DEF is shown in a different orientation: it has been rotated and\nis positioned differently from truss ABC. The sides of truss DEF are DE = 9 feet, EF = 12 feet, and DF\n= 15 feet.\n\nPart (a): By examining the side lengths of both trusses, determine which vertices of DEF correspond\nto which vertices of ABC. Write a similarity statement relating triangle ABC to triangle DEF.\nPart (b): What is the scale factor of the dilation that takes truss ABC to truss DEF?\nPart (c): Describe a sequence of rigid motions and a dilation that would map truss ABC onto truss\nDEF. In your description, specify the center of the dilation and the scale factor. (Hint: You may use\nany rigid motions—such as a rotation, reflection, or translation—followed by a dilation, or in any order\nthat works.)\nPart (d): The carpenter needs to cut a beam for side EF of the second truss. How many feet of lumber\nshould be cut for beam EF?"
+    },
+    {
+      "item_id": "main_043",
+      "condition": "C2",
+      "seed": "lesson_08_001",
+      "text": "A landscape designer is creating two equilateral triangular garden tiles. The first tile, triangle\nABC, has side length 8 feet. The second tile, triangle DEF, has side length 12 feet.\n**Part A:** Prove that triangle ABC is similar to triangle DEF. In your proof, identify all pairs of\n\ncorresponding angles that are congruent, and explain why the side lengths of the two triangles are\nproportional (finding the scale factor).\n**Part B:** Describe the sequence of transformations (rigid motions and dilations) that would map\ntriangle ABC onto triangle DEF. How many dilations do you need, and why?\n**Part C:** Contrast your approach with Tyler's failed proof that all rectangles are similar (from the\nlesson). Explain why one dilation is sufficient to prove that all equilateral triangles are similar, but two\ndilations would be needed for rectangles. What does this tell us about why not all rectangles are\nsimilar to each other?"
+    },
+    {
+      "item_id": "main_049",
+      "condition": "C2",
+      "seed": "lesson_10_001",
+      "text": "Two triangular truss braces are used in a construction project. The larger brace, PQR, has sides\nPQ = 10 cm, QR = 14 cm, and PR = 18 cm. A smaller brace, XYZ, is designed to be a scaled copy of\nthe larger brace, with sides XY = 15 cm and YZ = 21 cm.\nFirst, identify the scale factor by finding the ratio of corresponding sides for the two pairs of sides you\nknow. Then use this scale factor to find the length of XZ.\nFinally, verify that all three pairs of corresponding sides have the same ratio, confirming that triangle\nXYZ is similar to triangle PQR by the Side-Side-Side Similarity Theorem."
+    },
+    {
+      "item_id": "main_053",
+      "condition": "C2",
+      "seed": "lesson_14_002",
+      "text": "A rooftop support structure consists of a triangular frame DEF where the right angle is at E. The\ntwo legs of the support beam are DE = 7 meters and EF = 24 meters. To reinforce the structure, an\nengineer draws a support cable from vertex E perpendicular to the hypotenuse DF. Let G be the foot\n\nof this perpendicular, so that G lies on DF and divides the hypotenuse into two segments, DG and\nGF.\n(a) First, find the length of the hypotenuse DF using the Pythagorean Theorem.\n(b) When an altitude is drawn to the hypotenuse of a right triangle, it creates three similar triangles.\nIdentify which two of the original triangles (the large triangle DEF and the two smaller triangles formed\nby the altitude) are similar to each other in a way that relates the leg DE to the segment DG and the\nfull hypotenuse DF. Using this similarity and the proportional relationship between corresponding\nsides, write an equation that expresses DE² in terms of DG and DF.\n(c) Using your equation from part (b), find the length of segment DG.\n(d) Find the length of segment GF and verify that DG + GF equals your answer to part (a)."
+    },
+    {
+      "item_id": "main_058",
+      "condition": "C2",
+      "seed": "lesson_16_001",
+      "text": "Two gardeners are designing similar right-triangular garden plots. In the larger plot PQR, the right\nangle is at Q, PQ = 9 meters, and QR = 12 meters. In the smaller plot XYZ, the right angle is at Y, and\none leg XY = 6 meters corresponds to leg PQ in the larger plot. The angle at P in triangle PQR is\ncongruent to the angle at X in triangle XYZ.\n(a) Explain why triangle PQR is similar to triangle XYZ.\n(b) What is the length of side YZ in the smaller garden plot?\n(c) What is the length of the hypotenuse PR in the larger garden plot?"
+    },
+    {
+      "item_id": "main_064",
+      "condition": "C3",
+      "seed": "lesson_03_001",
+      "text": "A graphic designer is working on a logo that features triangle ABC with sides AB = 5 cm, BC = 7\ncm, and AC = 8 cm. To create a smaller version of the logo for use on business cards, she scales\ndown the design from a fixed point P using a scale factor of 0.6, producing the reduced triangle\nA'B'C'.\nWhen she prints the business card version, how long should the side A'B' be?"
+    },
+    {
+      "item_id": "main_077",
+      "condition": "C3",
+      "seed": "lesson_09_002",
+      "text": "A surveyor is measuring two triangular plots of land. The first plot, triangle PQR, has sides PQ =\n12 meters and QR = 9 meters, with angles ∠P = 35° and ∠Q = 65°. The second plot, triangle XYZ, has\na side YZ = 18 meters, with angles ∠Y = 80° and ∠Z = 35°.\nThe surveyor knows that the interior angles of any triangle must sum to 180°. Using this fact along\nwith the given angle measures, she needs to find the measure of ∠X in triangle XYZ so she can fully\nunderstand the shape of the second plot.\nWhat is the measure of ∠X?"
+    },
+    {
+      "item_id": "main_084",
+      "condition": "C3",
+      "seed": "lesson_14_003",
+      "text": "Let triangle PQR be a right triangle with sides PQ = 9, QR = 12, PR = 15. Let triangle PSR be a\nright triangle with sides PR = 15. Let segment QS be a altitude segment perpendicular to PR. Altitude\nQS is drawn to hypotenuse PR, dividing it into segments PS and SR. Altitude QS is the geometric\nmean of segments PS and SR. Find the length of QS."
+    },
+    {
+      "item_id": "main_087",
+      "condition": "C3",
+      "seed": "lesson_15_003",
+      "text": "Let triangle XYZ be a right triangle with sides XY = 6, YZ = 8. Find the length of XZ in XYZ."
+    },
+    {
+      "item_id": "main_089",
+      "condition": "C3",
+      "seed": "lesson_16_002",
+      "text": "Let triangle DEF be a right triangle with sides DE = 5, EF = 12. Let triangle GHI be a right triangle\nwith sides HI = 18. Triangle DEF is similar to triangle GHI by AA similarity with scale factor 1.5\n(congruent angle pairs: E ≅ H). Find the length of GH in GHI."
+    }
+  ]
+}

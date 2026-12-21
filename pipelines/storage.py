@@ -40,6 +40,11 @@ TABS = {
     "cal_prolific_r2": {"drafts": "cal_r2_drafts", "responses": "cal_r2_responses",
                         "progress": "progress"},
     "main": {"drafts": "drafts", "responses": "responses", "progress": "progress"},
+    # The 90-problem main study, run on Prolific in waves. Its own tabs so main-study
+    # ratings never mix with the calibration cohorts. Create main_drafts /
+    # main_responses by hand with the same header rows as cal_drafts / cal_responses.
+    "main_prolific": {"drafts": "main_drafts", "responses": "main_responses",
+                      "progress": "progress"},
 }
 
 # the shared consent-audit tab (one row per participant consent decision)
@@ -51,6 +56,7 @@ LOCAL_DIR = {
     "cal_prolific": ROOT / "pipelines" / "calibration_prolific_responses",
     "cal_prolific_r2": ROOT / "pipelines" / "calibration_prolific_r2_responses",
     "main": ROOT / "pipelines" / "survey_responses",
+    "main_prolific": ROOT / "pipelines" / "main_prolific_responses",
 }
 
 
