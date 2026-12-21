@@ -193,17 +193,17 @@
         "im_course": "Geometry",
         "im_unit": 3,
         "im_unit_title": "Similarity",
-        "im_lesson": null,
-        "title": "The Converse of the Pythagorean Theorem",
+        "im_lesson": 14,
+        "title": "Proving the Pythagorean Theorem",
         "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
         "learning_goals": [
           "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
           "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
         ],
-        "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
-        "practice_url": "",
-        "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
-        "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+        "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+        "note": "IM has since folded the converse of the Pythagorean Theorem into lesson 14. Classifying triangles as acute, right or obtuse from their side lengths is covered in that lesson’s summary."
       }
     },
     {
@@ -306,17 +306,17 @@
         "im_course": "Geometry",
         "im_unit": 3,
         "im_unit_title": "Similarity",
-        "im_lesson": null,
-        "title": "The Converse of the Pythagorean Theorem",
+        "im_lesson": 14,
+        "title": "Proving the Pythagorean Theorem",
         "student_facing_goal": "Let’s look at the converse of the Pythagorean Theorem.",
         "learning_goals": [
           "Determine (in writing and other representations) possible lengths for the third side of a triangle when given the lengths of the two other sides.",
           "Identify (orally and in writing) triangles as acute, right, or obtuse based on the side lengths."
         ],
-        "url": "https://im.kendallhunt.com/HS/students/2/3/index.html",
-        "practice_url": "",
-        "label": "IM Geometry · Unit 3 (Similarity): The Converse of the Pythagorean Theorem",
-        "note": "This lesson was removed when IM renumbered Unit 3, so the link opens the unit. The objectives above are the ones the problem was written against."
+        "url": "https://im.kendallhunt.com/HS/students/2/3/14/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/14/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 14: Proving the Pythagorean Theorem",
+        "note": "IM has since folded the converse of the Pythagorean Theorem into lesson 14. Classifying triangles as acute, right or obtuse from their side lengths is covered in that lesson’s summary."
       }
     },
     {

@@ -269,16 +269,33 @@ def test_lesson_id_matches_the_seed():
                 f"{p['item_id']}: lesson {p['lesson_id']} != seed {p['seed']}"
 
 
-def test_lesson_16_maps_to_im_lesson_15():
+def test_mapping_follows_current_im_numbering_not_file_numbers():
     """
-    Guards the renumbering. The files come from an edition whose Unit 3 had a
-    converse-of-Pythagoras lesson at 15; it was dropped and 16 -> 15. Linking
-    local lesson_16 to IM lesson 16 ("Bank Shot") would send raters to the
-    wrong lesson entirely.
+    Guards the renumbering. The lesson files come from an edition whose Unit 3
+    had a standalone converse-of-Pythagoras lesson at 15. IM dropped it, folded
+    the converse into lesson 14's summary, and shifted 16 -> 15.
+
+    So the link must follow where the content lives NOW, not the file number:
+      * local lesson_16 -> IM 15, NOT IM 16 ("Bank Shot", a pool-table problem)
+      * local lesson_15 -> IM 14, where the converse now lives
+    Mapping by file number would send raters to the wrong lesson for 18 items.
     """
     import json
-    catalog = json.loads((SURVEY_DATA / "lessons_im.json").read_text(encoding="utf-8"))
-    assert catalog["lesson_16"]["im_lesson"] == 15
-    assert catalog["lesson_16"]["url"].endswith("/2/3/15/index.html")
-    assert catalog["lesson_15"]["im_lesson"] is None
-    assert catalog["lesson_15"]["note"], "the dropped lesson needs an explanation"
+    cat = json.loads((SURVEY_DATA / "lessons_im.json").read_text(encoding="utf-8"))
+    assert cat["lesson_16"]["im_lesson"] == 15
+    assert cat["lesson_16"]["url"].endswith("/2/3/15/index.html")
+    assert cat["lesson_15"]["im_lesson"] == 14
+    assert cat["lesson_15"]["note"], "the merged lesson needs an explanation"
+    # 09 is Angle-Angle, 10 is SAS/SSS - near-identical goal lines, distinct lessons
+    assert cat["lesson_09"]["im_lesson"] == 9
+    assert cat["lesson_10"]["im_lesson"] == 10
+
+
+def test_every_lesson_links_to_a_real_lesson_page():
+    """No link may fall back to the unit index: raters need the lesson itself."""
+    import json, re
+    cat = json.loads((SURVEY_DATA / "lessons_im.json").read_text(encoding="utf-8"))
+    for lid, v in cat.items():
+        assert re.fullmatch(r"https://im\.kendallhunt\.com/HS/students/2/3/\d+/index\.html",
+                            v["url"]), f"{lid} does not link to a lesson page: {v['url']}"
+        assert 1 <= v["im_lesson"] <= 16, f"{lid} has an out-of-range lesson"

@@ -190,11 +190,14 @@ def lesson_panel(item: dict) -> None:
     goal = L.get("student_facing_goal", "")
     if goal:
         st.markdown(f"<div class='lesson-goal'>{goal}</div>", unsafe_allow_html=True)
+    # A merged/renumbered lesson is explained OUTSIDE the expander. Otherwise the
+    # rater sees a lesson title that does not match the goal line above it, with
+    # the explanation hidden behind a click most people will not make.
+    if L.get("note"):
+        st.caption(L["note"])
     with st.expander("Lesson objectives — rate Lesson Alignment against these"):
         for g in L.get("learning_goals", []):
             st.markdown(f"- {g}")
-        if L.get("note"):
-            st.caption(L["note"])
     if L.get("url"):
         st.link_button("Open this lesson on Illustrative Mathematics ↗", L["url"],
                        use_container_width=True)
