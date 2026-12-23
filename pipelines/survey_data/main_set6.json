@@ -1,5 +1,5 @@
 {
-  "_README": "Main study set 6 of 6. Condition-balanced random partition of the 89 ratable items (seed 20261221); item 75 held out as unratable. Each problem carries the IM Geometry Unit 3 lesson it targets, with a link to the free Kendall Hunt edition. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
+  "_README": "Main study set 6 of 6. Condition-balanced random partition of the 90 ratable items (seed 20261221); item 75 was initially held out because its C3 prose layer emitted reasoning before the problem, and was reinstated by extracting the final block after the separator. No other change was made to its text. Each problem carries the IM Geometry Unit 3 lesson it targets, with a link to the free Kendall Hunt edition. item_id encodes the PDF item number, so ratings join to survey_materials_main_study_90.pdf and model_ratings_90.csv.",
   "set": 6,
   "lesson_context": "Each problem names the specific IM lesson it was written for. Open that lesson and judge alignment against its objectives.",
   "problems": [
@@ -317,6 +317,29 @@
         "url": "https://im.kendallhunt.com/HS/students/2/3/10/index.html",
         "practice_url": "https://im.kendallhunt.com/HS/students/2/3/10/practice.html",
         "label": "IM Geometry · Unit 3 Lesson 10: Other Conditions for Triangle Similarity",
+        "note": ""
+      }
+    },
+    {
+      "item_id": "main_075",
+      "condition": "C3",
+      "seed": "lesson_08_003",
+      "text": "A contractor is designing two rectangular storage rooms. The first room, ABCD, has dimensions AB = 4\nmeters and DA = 6 meters, with all corners at right angles. The second room, PQRS, is a larger\nversion with dimensions PQ = 6 meters, QR = 9 meters, RS = 6 meters, and SP = 9 meters, also with\nall corners at right angles.\n\nThe contractor confirms that rectangle ABCD is similar to rectangle PQRS with a scale factor of 1.5,\nwhere angle A corresponds to angle P. Using this similarity relationship, what is the length of side\nBC in the smaller room ABCD?",
+      "lesson_id": "lesson_08",
+      "lesson": {
+        "im_course": "Geometry",
+        "im_unit": 3,
+        "im_unit_title": "Similarity",
+        "im_lesson": 8,
+        "title": "Are They All Similar?",
+        "student_facing_goal": "Let’s prove that figures are similar.",
+        "learning_goals": [
+          "Critique a proof that uses similarity (in writing).",
+          "Prove theorems about triangles and other figures using similarity."
+        ],
+        "url": "https://im.kendallhunt.com/HS/students/2/3/8/index.html",
+        "practice_url": "https://im.kendallhunt.com/HS/students/2/3/8/practice.html",
+        "label": "IM Geometry · Unit 3 Lesson 8: Are They All Similar?",
         "note": ""
       }
     }

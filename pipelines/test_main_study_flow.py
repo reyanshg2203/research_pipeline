@@ -2,7 +2,7 @@
 Dry-run tests for the main-study Prolific app (app_main_prolific.py).
 
 Covers the things that would cost real money or real data if they broke:
-  * the six sets partition the item pool exactly once, with item 75 held out
+  * the six sets partition the item pool exactly once, covering all 90 items
   * condition / seed never reach the browser (the study is blind)
   * a link with a missing or out-of-range ?set= serves NO problems
   * a set with no completion code configured refuses to start
@@ -89,10 +89,10 @@ def test_six_sets_partition_the_pool_exactly_once():
     for i in range(1, app.N_SETS + 1):
         data = json.loads((SURVEY_DATA / f"main_set{i}.json").read_text(encoding="utf-8"))
         seen += [p["item_id"] for p in data["problems"]]
-    assert len(seen) == 89, f"expected 89 ratable items, got {len(seen)}"
-    assert len(set(seen)) == 89, "an item appears in more than one set"
-    expected = {f"main_{n:03d}" for n in range(1, 91)} - {"main_075"}
-    assert set(seen) == expected, "sets do not cover items 1-90 (minus 75) exactly"
+    assert len(seen) == 90, f"expected 90 ratable items, got {len(seen)}"
+    assert len(set(seen)) == 90, "an item appears in more than one set"
+    expected = {f"main_{n:03d}" for n in range(1, 91)}
+    assert set(seen) == expected, "sets do not cover items 1-90 exactly"
 
 
 def test_every_set_is_condition_balanced():
@@ -102,7 +102,7 @@ def test_every_set_is_condition_balanced():
         for p in data["problems"]:
             mix[p["condition"]] = mix.get(p["condition"], 0) + 1
         assert set(mix) == {"C1", "C2", "C3"}, f"set {i} is missing a condition: {mix}"
-        assert max(mix.values()) - min(mix.values()) <= 1, f"set {i} is unbalanced: {mix}"
+        assert mix == {"C1": 5, "C2": 5, "C3": 5}, f"set {i} is unbalanced: {mix}"
 
 
 ALLOWED_CLIENT_KEYS = {"item_id", "text", "lesson_id", "lesson"}
